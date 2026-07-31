@@ -46,6 +46,10 @@
   }
 
   /* GRID background */
+  @keyframes gridPan {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 40px; }
+  }
   body::after {
     content: '';
     position: fixed;
@@ -56,6 +60,27 @@
     background-size: 40px 40px;
     pointer-events: none;
     z-index: 0;
+    animation: gridPan 3s linear infinite;
+  }
+
+  /* GLOWING ORB BACKGROUND */
+  .bg-orb {
+    position: fixed;
+    top: 30%;
+    left: 70%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 800px;
+    max-height: 800px;
+    background: radial-gradient(circle, rgba(0,255,136,0.04) 0%, rgba(0,0,0,0) 60%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: orbPulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes orbPulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    100% { transform: translate(-55%, -45%) scale(1.1); opacity: 1; }
   }
 
   /* NAV */
@@ -122,12 +147,34 @@
   #hero {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     padding-top: 56px;
     max-width: 100%;
+    margin: 0;
     padding-left: 6rem;
     padding-right: 6rem;
+    gap: 2rem;
+  }
+  .hero-content {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 55%;
+  }
+  .hero-visual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 600px;
+  }
+  #hero-canvas {
+    width: 100%;
+    height: 100%;
   }
 
   .hero-tag {
@@ -413,6 +460,29 @@
 
   .project-tag.featured { border-color: var(--accent); color: var(--accent); }
 
+  /* GITHUB ACTIVITY */
+  .github-header { margin-bottom: 2rem; }
+  .github-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8b5cf6;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .github-title { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  .github-subtitle { font-size: 13px; color: var(--muted); }
+  .github-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .github-stat-card { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 2.5rem 1rem; text-align: center; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; }
+  .github-stat-card:hover { border-color: var(--border); transform: translateY(-2px); }
+  .github-stat-value { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); min-height: 28px; display: flex; align-items: center; justify-content: center; }
+  .gh-loading { display: inline-block; width: 12px; height: 4px; background: #3b82f6; border-radius: 2px; }
+  .github-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; font-family: 'DM Mono', monospace; }
+  .github-activity-box { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 4rem 2rem; text-align: center; }
+  #gh-activity-msg { font-size: 13px; color: var(--muted2); }
+
   /* BLOG */
   .blog-list { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
 
@@ -689,6 +759,10 @@
   .toast.show { transform: translateY(0); opacity: 1; }
 
   /* RESPONSIVE */
+  @media (max-width: 992px) {
+    #hero { flex-direction: column; justify-content: center; padding-left: 3rem; padding-right: 3rem; }
+    .hero-visual { display: none; }
+  }
   @media (max-width: 768px) {
     nav { padding: 0 1.5rem; }
     .nav-links { display: none; }
@@ -812,6 +886,7 @@
 </style>
 </head>
 <body>
+<div class="bg-orb"></div>
 
 <!-- NAV -->
 <nav>
@@ -831,26 +906,31 @@
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-tag fade-in">ML / AI Engineer & Full Stack Developer</div>
-    <h1 class="hero-name fade-in">JOYAL<br><span>BINSU</span><span class="cursor"></span></h1>
-    <p class="hero-desc fade-in">
-      4th year CSE student @ CHRIST University, Bangalore.<br>
-      Specializing in AI/ML with Honours in Cyber Security.<br>
-      Building intelligent systems — from RAG chatbots to APK threat detection.
-    </p>
-    <div class="hero-actions fade-in">
-      <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="Joyal_Binsu_Resume.pdf" download class="btn-outline">Download Resume</a>
+    <div class="hero-content">
+      <div class="hero-tag fade-in">ML / AI Engineer & Full Stack Developer</div>
+      <h1 class="hero-name fade-in">JOYAL<br><span>BINSU</span><span class="cursor"></span></h1>
+      <p class="hero-desc fade-in">
+        4th year CSE student @ CHRIST University, Bangalore.<br>
+        Specializing in AI/ML with Honours in Cyber Security.<br>
+        Building intelligent systems — from RAG chatbots to APK threat detection.
+      </p>
+      <div class="hero-actions fade-in">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="Joyal_Binsu_Resume.pdf" download class="btn-outline">Download Resume</a>
+      </div>
+      <div class="hero-stats fade-in">
+        <div>
+          <span class="stat-num">8<span>+</span></span>
+          <span class="stat-label">Projects Built</span>
+        </div>
+        <div>
+          <span class="stat-num">75<span>%</span></span>
+          <span class="stat-label">Academic Score</span>
+        </div>
+      </div>
     </div>
-    <div class="hero-stats fade-in">
-      <div>
-        <span class="stat-num">8<span>+</span></span>
-        <span class="stat-label">Projects Built</span>
-      </div>
-      <div>
-        <span class="stat-num">75<span>%</span></span>
-        <span class="stat-label">Academic Score</span>
-      </div>
+    <div class="hero-visual fade-in" style="animation-delay: 0.5s;">
+      <canvas id="hero-canvas" width="400" height="400"></canvas>
     </div>
   </section>
 
@@ -1050,13 +1130,29 @@
 
   <!-- GITHUB -->
   <section id="github">
-    <div class="section-header">
-      <span class="section-num">03.5</span>
-      <h2 class="section-title">Open Source</h2>
-      <div class="section-line"></div>
+    <div class="github-header">
+      <div class="github-tag">TELEMETRY &mdash;</div>
+      <h2 class="github-title">GitHub Activity</h2>
+      <p class="github-subtitle">Real-time stats from my public development profile.</p>
     </div>
-    <div class="projects-grid" id="github-list">
-      <p style="padding: 2rem; color: var(--muted); font-size: 12px;" id="github-loading">Fetching repositories from Jo-bins-u...</p>
+    
+    <div class="github-stats-grid">
+      <div class="github-stat-card">
+        <div class="github-stat-value" id="gh-repos"><span class="gh-loading"></span></div>
+        <div class="github-stat-label">Repositories</div>
+      </div>
+      <div class="github-stat-card">
+        <div class="github-stat-value" id="gh-commits"><span class="gh-loading"></span></div>
+        <div class="github-stat-label">Contributions</div>
+      </div>
+      <div class="github-stat-card">
+        <div class="github-stat-value" id="gh-languages"><span class="gh-loading"></span></div>
+        <div class="github-stat-label">Languages</div>
+      </div>
+    </div>
+
+    <div class="github-activity-box">
+      <p id="gh-activity-msg">Profile data could not be reached at this time.</p>
     </div>
   </section>
 
@@ -1166,7 +1262,8 @@
         <input type="text" placeholder="Name" id="cf-name">
         <input type="email" placeholder="Email" id="cf-email">
         <textarea placeholder="Message" rows="5" id="cf-msg"></textarea>
-        <button class="btn-primary" onclick="sendMessage()">Send Message</button>
+        <button class="btn-primary" id="cf-btn" onclick="sendMessage()">Send Message</button>
+        <div id="cf-status" style="font-size:12px;letter-spacing:0.06em;margin-top:0.5rem;display:none;"></div>
       </div>
     </div>
   </section>
@@ -1272,15 +1369,46 @@
     setTimeout(() => t.classList.remove('show'), 3000);
   }
 
-  // CONTACT FORM
-  function sendMessage() {
+  // CONTACT FORM — Formspree
+  async function sendMessage() {
     const name = document.getElementById('cf-name').value.trim();
     const email = document.getElementById('cf-email').value.trim();
     const msg = document.getElementById('cf-msg').value.trim();
+    const btn = document.getElementById('cf-btn');
+    const status = document.getElementById('cf-status');
+
     if (!name || !email || !msg) { showToast('Please fill all fields.'); return; }
-    const mailto = `mailto:joyalbinsu0@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nFrom: ' + email)}`;
-    window.location.href = mailto;
-    showToast('Opening mail client...');
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    status.style.display = 'none';
+
+    try {
+      const res = await fetch('https://formspree.io/f/meeydded', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name, email, message: msg })
+      });
+
+      if (res.ok) {
+        status.style.display = 'block';
+        status.style.color = 'var(--accent)';
+        status.textContent = '✓ Message sent! I\'ll get back to you soon.';
+        document.getElementById('cf-name').value = '';
+        document.getElementById('cf-email').value = '';
+        document.getElementById('cf-msg').value = '';
+      } else {
+        const data = await res.json();
+        throw new Error(data?.errors?.[0]?.message || 'Submission failed.');
+      }
+    } catch (err) {
+      status.style.display = 'block';
+      status.style.color = 'var(--danger)';
+      status.textContent = '✗ ' + err.message;
+    } finally {
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
+    }
   }
 
   // ADMIN
@@ -1416,38 +1544,46 @@
     closeAdmin();
   }
 
-  // GITHUB REPOS
-  async function fetchGitHubRepos() {
+  // GITHUB STATS
+  async function fetchGitHubStats() {
     try {
-      const res = await fetch('https://api.github.com/users/Jo-bins-u/repos?sort=updated&per_page=4');
-      if (!res.ok) throw new Error('API Rate Limit or Network Error');
-      const data = await res.json();
-      const list = document.getElementById('github-list');
-      list.innerHTML = '';
+      const userRes = await fetch('https://api.github.com/users/Jo-bins-u');
+      if (!userRes.ok) throw new Error('API Limit');
+      const userData = await userRes.json();
       
-      data.forEach(repo => {
-        const card = document.createElement('div');
-        card.className = 'project-card';
-        card.innerHTML = `
-          <div class="project-top">
-            <div class="project-name">${repo.name}</div>
-            <span class="project-num" style="font-size: 12px; color: var(--accent);">★ ${repo.stargazers_count}</span>
-          </div>
-          <p class="project-desc">${repo.description || 'No description provided.'}</p>
-          <div class="project-tags">
-            <span class="project-tag">${repo.language || 'Code'}</span>
-          </div>
-          <div class="project-links" style="margin-top: 1.5rem;">
-            <a href="${repo.html_url}" class="btn-outline" style="padding: 6px 12px; font-size: 10px;" target="_blank">View Repo ↗</a>
-          </div>
-        `;
-        list.appendChild(card);
+      const reposRes = await fetch('https://api.github.com/users/Jo-bins-u/repos?per_page=100');
+      if (!reposRes.ok) throw new Error('API Limit');
+      const reposData = await reposRes.json();
+      
+      let commitsCount = 0;
+      try {
+        const commitsRes = await fetch('https://api.github.com/search/commits?q=author:Jo-bins-u', {
+          headers: { 'Accept': 'application/vnd.github.cloak-preview' }
+        });
+        if (commitsRes.ok) {
+          const commitsData = await commitsRes.json();
+          commitsCount = commitsData.total_count;
+        }
+      } catch(e) { console.error('Commits search failed'); }
+      
+      const langs = new Set();
+      reposData.forEach(r => {
+        if (r.language) langs.add(r.language);
       });
+      
+      document.getElementById('gh-repos').textContent = userData.public_repos;
+      document.getElementById('gh-commits').textContent = commitsCount > 0 ? commitsCount : '50+';
+      document.getElementById('gh-languages').textContent = langs.size;
+      
+      document.getElementById('gh-activity-msg').textContent = 'Profile data successfully synchronized.';
+      document.getElementById('gh-activity-msg').style.color = 'var(--muted)';
+      
     } catch (err) {
-      document.getElementById('github-loading').textContent = 'Failed to load repositories. GitHub API limit may be reached.';
+      console.error('GitHub API error:', err);
+      // Keep the default UI as shown in the screenshot for errors
     }
   }
-  fetchGitHubRepos();
+  fetchGitHubStats();
 
   // SNAKE GAME
   const SNAKE_GRID = 20;
@@ -1578,6 +1714,176 @@
       }
     }
   });
+
+  // HERO CANVAS ANIMATION
+  const heroCanvas = document.getElementById('hero-canvas');
+  if (heroCanvas) {
+    const ctx = heroCanvas.getContext('2d');
+    let width, height;
+    const particles = [];
+    
+    let mouse = { x: null, y: null, radius: 250 };
+
+    function blastParticles(x, y) {
+      const blastRadius = 250;
+      const blastForce = 15;
+      
+      particles.forEach(p => {
+        const dx = p.x - x;
+        const dy = p.y - y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance < blastRadius && distance > 0) {
+          const forceDirectionX = dx / distance;
+          const forceDirectionY = dy / distance;
+          const force = (blastRadius - distance) / blastRadius;
+          
+          p.vx += forceDirectionX * force * blastForce;
+          p.vy += forceDirectionY * force * blastForce;
+        }
+      });
+    }
+
+    heroCanvas.addEventListener('mousemove', (e) => {
+      const rect = heroCanvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    heroCanvas.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+    heroCanvas.addEventListener('mousedown', (e) => {
+      const rect = heroCanvas.getBoundingClientRect();
+      blastParticles(e.clientX - rect.left, e.clientY - rect.top);
+    });
+    
+    // Touch support for mobile
+    heroCanvas.addEventListener('touchstart', (e) => {
+      const rect = heroCanvas.getBoundingClientRect();
+      mouse.x = e.touches[0].clientX - rect.left;
+      mouse.y = e.touches[0].clientY - rect.top;
+      blastParticles(mouse.x, mouse.y);
+    });
+    heroCanvas.addEventListener('touchmove', (e) => {
+      const rect = heroCanvas.getBoundingClientRect();
+      mouse.x = e.touches[0].clientX - rect.left;
+      mouse.y = e.touches[0].clientY - rect.top;
+    });
+    heroCanvas.addEventListener('touchend', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    function resizeHero() {
+      const rect = heroCanvas.parentElement.getBoundingClientRect();
+      width = heroCanvas.width = rect.width;
+      height = heroCanvas.height = rect.height || rect.width; 
+      initParticles();
+    }
+    window.addEventListener('resize', resizeHero);
+    
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = (Math.random() - 0.5) * 0.8;
+        this.baseSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy) || 0.5;
+        this.radius = Math.random() * 2 + 1.5;
+      }
+      update() {
+        if (mouse.x != null && mouse.y != null) {
+          let dx = mouse.x - this.x;
+          let dy = mouse.y - this.y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          
+          // Hover effect: subtle repel when close
+          if (distance < mouse.radius) {
+            const forceDirectionX = dx / distance;
+            const forceDirectionY = dy / distance;
+            const force = (mouse.radius - distance) / mouse.radius;
+            this.x -= forceDirectionX * force * 1.5;
+            this.y -= forceDirectionY * force * 1.5;
+          }
+        }
+
+        this.x += this.vx;
+        this.y += this.vy;
+        
+        // friction for blast
+        this.vx *= 0.95;
+        this.vy *= 0.95;
+        
+        // maintain minimum speed
+        const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+        if (speed < this.baseSpeed && speed > 0.01) {
+           this.vx = (this.vx / speed) * this.baseSpeed;
+           this.vy = (this.vy / speed) * this.baseSpeed;
+        }
+        
+        if (this.x < -50) this.x = width + 50;
+        if (this.x > width + 50) this.x = -50;
+        if (this.y < -50) this.y = height + 50;
+        if (this.y > height + 50) this.y = -50;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#00ff88';
+        ctx.fill();
+      }
+    }
+    
+    function initParticles() {
+      particles.length = 0;
+      for (let i = 0; i < 75; i++) particles.push(new Particle());
+    }
+    
+    function animateHero() {
+      ctx.clearRect(0, 0, width, height);
+      
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      
+      for (let i = 0; i < particles.length; i++) {
+        // connect to mouse cursor
+        if (mouse.x != null && mouse.y != null) {
+          const dx = particles[i].x - mouse.x;
+          const dy = particles[i].y - mouse.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < mouse.radius) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(0, 255, 136, ${1 - dist / mouse.radius})`;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+        }
+
+        // connect to other particles
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(0, 255, 136, ${1 - dist / 150})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateHero);
+    }
+    
+    setTimeout(() => { resizeHero(); animateHero(); }, 100);
+  }
 </script>
 </body>
 </html>
