@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import { Mail, Briefcase, GitBranch, Phone, Send } from 'lucide-react';
+import Reveal from './Reveal';
+import SectionHeader from './SectionHeader';
+import { contactEmail, contactPhone, contactPhoneHref, formspreeEndpoint, githubUrl, githubUsername, linkedinUrl } from '../data';
+
+interface ContactProps {
+  onNotify: (msg: string) => void;
+}
+
+type Status = { text: string; ok: boolean } | null;
+
+export default function Contact({ onNotify }: ContactProps) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [msg, setMsg] = useState('');
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<Status>(null);
+
+  async function sendMessage() {
+    if (!name.trim() || !email.trim() || !msg.trim()) {
+      onNotify('Please fill all fields.');
+      return;
+    }
+    setSending(true);
+    setStatus(null);
+    try {
+      const res = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message: msg }),
+      });
+      if (res.ok) {
+        setStatus({ text: "✓ Message sent! I'll get back to you soon.", ok: true });
+        setName(''); setEmail(''); setMsg('');
+      } else {
+        const data = await res.json();
+        throw new Error(data?.errors?.[0]?.message || 'Submission failed.');
+      }
+    } catch (err) {
+      setStatus({ text: '✗ ' + (err instanceof Error ? err.message : 'Submission failed.'), ok: false });
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <section id="contact">
+      <Reveal><SectionHeader icon={<Mail size={18} />} title="Contact" color="#22d3ee" /></Reveal>
+      <div className="contact-grid">
+        <Reveal>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '1.5rem', lineHeight: 1.8 }}>
+            Open to internships, projects, and collaborations. <br />Reach out and I'll get back to you.
+          </p>
+          <div className="contact-links">
+            <a href={`mailto:${contactEmail}`} className="contact-link">
+              <span className="contact-link-icon"><Mail size={16} /></span>
+              <span>
+                <span className="contact-link-label">Email</span>
+                <span className="contact-link-value">{contactEmail}</span>
+              </span>
+            </a>
+            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="contact-link">
+              <span className="contact-link-icon"><Briefcase size={16} /></span>
+              <span>
+                <span className="contact-link-label">LinkedIn</span>
+                <span className="contact-link-value">joyal-binsu ↗</span>
+              </span>
+            </a>
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="contact-link">
+              <span className="contact-link-icon"><GitBranch size={16} /></span>
+              <span>
+                <span className="contact-link-label">GitHub</span>
+                <span className="contact-link-value">{githubUsername} ↗</span>
+              </span>
+            </a>
+            <a href={`tel:${contactPhoneHref}`} className="contact-link">
+              <span className="contact-link-icon"><Phone size={16} /></span>
+              <span>
+                <span className="contact-link-label">Phone</span>
+                <span className="contact-link-value">{contactPhone}</span>
+              </span>
+            </a>
+          </div>
+        </Reveal>
+        <Reveal className="contact-form">
+          <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
+          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <textarea placeholder="Message" rows={5} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          <button className="btn-primary" onClick={sendMessage} disabled={sending}>
+            {sending ? 'Sending...' : (<><Send size={13} /> Send Message</>)}
+          </button>
+          {status && (
+            <div style={{ fontSize: '12px', letterSpacing: '0.06em', marginTop: '0.5rem', color: status.ok ? 'var(--green)' : 'var(--danger)' }}>
+              {status.text}
+            </div>
+          )}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
