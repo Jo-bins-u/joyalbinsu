@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 import AdminModal from './components/AdminModal';
 import Toast from './components/Toast';
 import BackToTop from './components/BackToTop';
+import ParticleField from './components/ParticleField';
 import { useToast } from './hooks/useToast';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { useScrollY } from './hooks/useScrollY';
@@ -65,6 +66,7 @@ export default function App() {
         </div>
       </div>
       <div className="bg-dots" />
+      <ParticleField />
       <div className="scroll-progress" style={{ width: `${progress}%` }} />
 
       <Nav onOpenAdmin={() => setAdminOpen(true)} showAdmin={SHOW_ADMIN} scrollY={scrollY} />

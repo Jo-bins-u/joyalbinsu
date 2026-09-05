@@ -1,5 +1,4 @@
 import { Sparkles, Download } from 'lucide-react';
-import ParticleField from './ParticleField';
 
 interface HeroProps {
   bio?: string;
@@ -48,11 +47,6 @@ export default function Hero({ bio, fadeAmount = 1, lift = 0 }: HeroProps) {
             <span className="stat-num">75<span>%</span></span>
             <span className="stat-label">Academic Score</span>
           </div>
-        </div>
-      </div>
-      <div className="hero-visual fade-in" style={{ animationDelay: '0.5s' }}>
-        <div style={{ opacity: fadeAmount, transform: `translateY(${lift * 0.4}px) scale(${1 + lift * -0.0004})` }}>
-          <ParticleField />
         </div>
       </div>
     </section>
