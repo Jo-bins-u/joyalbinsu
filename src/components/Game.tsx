@@ -24,7 +24,10 @@ export default function Game() {
               <span className="value">{hiScore}</span>
             </div>
           </div>
-          <span className="snake-kbd">Arrow keys or WASD to move</span>
+          <span className="snake-kbd">
+            <span className="for-keys">Arrow keys or WASD to move</span>
+            <span className="for-touch">Swipe on the board to steer</span>
+          </span>
           <button className="snake-btn primary" onClick={start}>
             {started ? 'Restart' : 'Start Game'}
           </button>
@@ -33,7 +36,8 @@ export default function Game() {
           <canvas id="snake-canvas" ref={canvasRef} width={400} height={400} />
           {!started && (
             <div className="snake-start-overlay">
-              <span>Click Start or press any arrow key to begin</span>
+              <span className="for-keys">Click Start or press any arrow key to begin</span>
+              <span className="for-touch">Tap the board or Start to begin</span>
             </div>
           )}
           {gameOver && (

@@ -163,5 +163,34 @@ export function useSnakeGame(canvasRef: React.RefObject<HTMLCanvasElement>) {
     if (loopRef.current) window.clearInterval(loopRef.current);
   }, []);
 
+  // Touch: swipe on the board to steer (or to start), so the game works on phones.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let sx = 0;
+    let sy = 0;
+    const onStart = (e: TouchEvent) => {
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    };
+    const onEnd = (e: TouchEvent) => {
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (!running) {
+        start();
+        return;
+      }
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return; // a tap, not a swipe
+      setDirection(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : dy > 0 ? 'ArrowDown' : 'ArrowUp');
+    };
+    canvas.addEventListener('touchstart', onStart, { passive: true });
+    canvas.addEventListener('touchend', onEnd);
+    return () => {
+      canvas.removeEventListener('touchstart', onStart);
+      canvas.removeEventListener('touchend', onEnd);
+    };
+  }, [canvasRef, running, start, setDirection]);
+
   return { score, hiScore, running, gameOver, started, start };
 }

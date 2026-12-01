@@ -150,7 +150,7 @@ export default function ScrollDecor() {
       {ITEMS.map((it, i) => (
         <span
           key={i}
-          className={`dc dc-${it.tone}`}
+          className={`dc dc-${it.tone}${it.left > 12 && it.left < 86 ? ' dc-mid' : ''}`}
           style={{ top: `${it.top}%`, left: `${it.left}vw` } as CSSProperties}
         >
           <Ornament item={it} />

@@ -182,7 +182,7 @@ export default function About({ status }: AboutProps) {
           {TAGS.map((t, i) => (
             <span
               key={t}
-              className="hs-tag-wrap"
+              className={`hs-tag-wrap${['16%', '78%'].includes(TAG_ROWS[i % TAG_ROWS.length]) ? ' is-inner' : ''}`}
               style={{ top: TAG_ROWS[i % TAG_ROWS.length] }}
               data-start={0.3 + i * 0.32}
               data-speed={1.3 + (i % 3) * 0.15}
