@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Nav from './components/Nav';
-import Hero from './components/Hero';
+import Hero, { type IntroStage } from './components/Hero';
+import Intro from './components/Intro';
+import ScrollDecor from './components/ScrollDecor';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -12,7 +14,6 @@ import Footer from './components/Footer';
 import AdminModal from './components/AdminModal';
 import Toast from './components/Toast';
 import BackToTop from './components/BackToTop';
-import ParticleField from './components/ParticleField';
 import { useToast } from './hooks/useToast';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { useScrollY } from './hooks/useScrollY';
@@ -23,6 +24,15 @@ import type { Project, BlogPost } from './types';
 // The admin panel only makes sense for local/offline editing of the source,
 // mirroring the original site's `window.location.protocol === 'file:'` gate.
 const SHOW_ADMIN = typeof window !== 'undefined' && window.location.protocol === 'file:';
+
+// Play the landing intro on a normal visit; skip it for reduced-motion users
+// and for deep links straight to a section (e.g. /#projects).
+function shouldPlayIntro() {
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const hash = window.location.hash;
+  return !hash || hash === '#hero';
+}
 
 export default function App() {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
@@ -35,6 +45,18 @@ export default function App() {
   const scrollY = useScrollY();
   const reduceMotion = useReducedMotion();
   const p = reduceMotion ? 0 : 1;
+  const [introStage, setIntroStage] = useState<IntroStage>(() => (shouldPlayIntro() ? 'intro' : 'done'));
+  const heroNameRef = useRef<HTMLSpanElement>(null);
+  const introActive = introStage !== 'done';
+
+  // Start the intro at the top of the page and keep the page still while it plays.
+  useEffect(() => {
+    if (!introActive) return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    document.body.classList.add('intro-active');
+    return () => document.body.classList.remove('intro-active');
+  }, [introActive]);
 
   useEffect(() => {
     document.title = 'Joyal Binsu — ML/AI Engineer';
@@ -48,31 +70,19 @@ export default function App() {
     setBlogPosts((prev) => [{ ...post, id: prev.length ? Math.max(...prev.map((p) => p.id)) + 1 : 1 }, ...prev]);
   }
 
-  // Subtle color-mood shift as you travel down the page, on top of the blobs' own parallax drift.
-  const heroFade = Math.max(0, 1 - scrollY / 500);
-  const heroLift = -scrollY * 0.25 * p;
+  // Scroll distance fed to the cover's parallax layers (0 when reduced motion is on; capped once it's off-screen).
+  const heroScroll = Math.min(scrollY, 1600) * p;
 
   return (
     <>
-      <div className="bg-mesh" style={{ filter: `hue-rotate(${scrollY * 0.05 * p}deg)` }}>
-        <div className="blob-wrap" style={{ transform: `translate3d(0, ${scrollY * 0.18 * p}px, 0)` }}>
-          <div className="blob blob-1" />
-        </div>
-        <div className="blob-wrap" style={{ transform: `translate3d(${-scrollY * 0.06 * p}px, ${-scrollY * 0.12 * p}px, 0)` }}>
-          <div className="blob blob-2" />
-        </div>
-        <div className="blob-wrap" style={{ transform: `translate3d(${scrollY * 0.1 * p}px, ${-scrollY * 0.22 * p}px, 0) rotate(${scrollY * 0.02 * p}deg)` }}>
-          <div className="blob blob-3" />
-        </div>
-      </div>
-      <div className="bg-dots" />
-      <ParticleField />
+      <div className="paper-grain" aria-hidden="true" />
       <div className="scroll-progress" style={{ width: `${progress}%` }} />
 
-      <Nav onOpenAdmin={() => setAdminOpen(true)} showAdmin={SHOW_ADMIN} scrollY={scrollY} />
+      <Nav onOpenAdmin={() => setAdminOpen(true)} showAdmin={SHOW_ADMIN} scrollY={scrollY} hidden={introStage === 'intro'} />
 
       <main>
-        <Hero bio={bio} fadeAmount={heroFade} lift={heroLift} />
+        <ScrollDecor />
+        <Hero bio={bio} scroll={heroScroll} stage={introStage} nameRef={heroNameRef} />
         <About status={status} />
         <Skills />
         <Projects projects={projects} />
@@ -83,6 +93,14 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {introActive && (
+        <Intro
+          targetRef={heroNameRef}
+          onFlow={() => setIntroStage((s) => (s === 'intro' ? 'flow' : s))}
+          onDone={() => setIntroStage('done')}
+        />
+      )}
 
       <Toast message={message} show={show} />
       <BackToTop scrollY={scrollY} />

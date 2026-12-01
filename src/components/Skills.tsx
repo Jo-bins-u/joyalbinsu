@@ -5,16 +5,16 @@ import SectionHeader from './SectionHeader';
 import { skillGroups } from '../data';
 
 const GROUP_STYLE: Record<string, { icon: JSX.Element; color: string }> = {
-  Languages: { icon: <Code2 size={14} />, color: '#22d3ee' },
-  'AI / ML': { icon: <Brain size={14} />, color: '#a78bfa' },
-  Web: { icon: <Globe size={14} />, color: '#f472b6' },
-  Security: { icon: <ShieldCheck size={14} />, color: '#34d399' },
+  Languages: { icon: <Code2 size={14} />, color: '#d9442b' },
+  'AI / ML': { icon: <Brain size={14} />, color: '#23407a' },
+  Web: { icon: <Globe size={14} />, color: '#b7791f' },
+  Security: { icon: <ShieldCheck size={14} />, color: '#2f6b4f' },
 };
 
 export default function Skills() {
   return (
     <section id="skills">
-      <Reveal><SectionHeader icon={<Code2 size={18} />} title="Stack" color="#a78bfa" /></Reveal>
+      <Reveal><SectionHeader icon={<Code2 size={18} />} title="Stack" color="#23407a" /></Reveal>
       <Reveal className="skills-grid" stagger>
         {skillGroups.map((group) => {
           const style = GROUP_STYLE[group.label];

@@ -46,7 +46,7 @@ export default function Contact({ onNotify }: ContactProps) {
 
   return (
     <section id="contact">
-      <Reveal><SectionHeader icon={<Mail size={18} />} title="Contact" color="#22d3ee" /></Reveal>
+      <Reveal><SectionHeader icon={<Mail size={18} />} title="Contact" color="#d9442b" /></Reveal>
       <div className="contact-grid">
         <Reveal>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '1.5rem', lineHeight: 1.8 }}>

@@ -34,10 +34,10 @@ export function useSnakeGame(canvasRef: React.RefObject<HTMLCanvasElement>) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.fillStyle = '#0a0e1a';
+    ctx.fillStyle = '#e9e2d5';
     ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
-    ctx.strokeStyle = 'rgba(167,139,250,0.05)';
+    ctx.strokeStyle = 'rgba(23,20,17,0.06)';
     ctx.lineWidth = 0.5;
     for (let i = 0; i <= GRID; i++) {
       ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, CANVAS_SIZE); ctx.stroke();
@@ -45,16 +45,16 @@ export function useSnakeGame(canvasRef: React.RefObject<HTMLCanvasElement>) {
     }
 
     const food = foodRef.current;
-    ctx.fillStyle = '#f472b6';
-    ctx.shadowColor = '#f472b6';
+    ctx.fillStyle = '#b7791f';
+    ctx.shadowColor = '#b7791f';
     ctx.shadowBlur = 14;
     ctx.fillRect(food.x * CELL + 2, food.y * CELL + 2, CELL - 4, CELL - 4);
     ctx.shadowBlur = 0;
 
     snakeRef.current.forEach((seg, i) => {
       const alpha = i === 0 ? 1 : Math.max(0.25, 1 - i * 0.05);
-      ctx.fillStyle = i === 0 ? '#22d3ee' : `rgba(34,211,238,${alpha})`;
-      ctx.shadowColor = '#22d3ee';
+      ctx.fillStyle = i === 0 ? '#d9442b' : `rgba(217,68,43,${alpha})`;
+      ctx.shadowColor = '#d9442b';
       ctx.shadowBlur = i === 0 ? 16 : 4;
       const pad = i === 0 ? 1 : 2;
       ctx.fillRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2);

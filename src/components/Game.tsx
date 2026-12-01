@@ -10,7 +10,7 @@ export default function Game() {
 
   return (
     <section id="game">
-      <Reveal><SectionHeader icon={<Gamepad2 size={18} />} title="Mini Game" color="#a78bfa" /></Reveal>
+      <Reveal><SectionHeader icon={<Gamepad2 size={18} />} title="Mini Game" color="#23407a" /></Reveal>
       <Reveal className="snake-wrapper" stagger>
         <div className="snake-sidebar">
           <p>Take a break. Guide the snake across the grid and collect food to grow. Don't hit the walls or yourself.</p>

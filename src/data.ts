@@ -11,6 +11,7 @@ export const initialProjects: Project[] = [
   {
     id: 1,
     name: 'Internal Co-ordination Platform - EventOps',
+    shortName: 'EventOps',
     description:
       'Full-stack event coordination platform with role-based access control and real-time collaboration via WebSockets. Integrated a Groq-powered AI assistant (LLaMA 3.3-70B) for natural language task creation, Kanban board management, and cross-channel messaging.',
     tags: ['React 18', 'Node.js', 'MongoDB', 'WebSockets', 'LLaMA 3.3'],
@@ -20,6 +21,7 @@ export const initialProjects: Project[] = [
   {
     id: 2,
     name: 'AI Knowledge Chatbot',
+    shortName: 'RAG Chatbot',
     description:
       'A Retrieval-Augmented Generation (RAG) chatbot answering domain-specific queries from institutional website data and documents. Built web scraping, text chunking, embedding generation, and vector search pipeline. Deployed locally using Python and FastAPI with a custom frontend.',
     tags: ['RAG', 'Python', 'FastAPI', 'Vector Search', 'NLP'],
@@ -28,6 +30,7 @@ export const initialProjects: Project[] = [
   {
     id: 3,
     name: 'APKShield — Fake APK Detector',
+    shortName: 'APKShield',
     description:
       'Cybersecurity system to detect malicious Android APK files by analyzing permissions, metadata, and behavioral indicators. ML-assisted analysis successfully detected anomalies across 50+ APK samples with reduced false positives through iterative testing.',
     tags: ['ML', 'Cybersecurity', 'MobSF', 'Android', 'Feature Extraction'],
@@ -36,6 +39,7 @@ export const initialProjects: Project[] = [
   {
     id: 4,
     name: 'Daily Coding Challenge Dashboard',
+    shortName: 'Dashboard',
     description:
       'Role-based system for Students, Teachers, and Admins using Google Sheets as a backend. Web dashboard to analyze daily coding challenge statistics — tracking attempts and scores across 50+ test entries with HTML, JS, and Google Sheets integration.',
     tags: ['JavaScript', 'Google Sheets API', 'Dashboard', 'Role-based Auth'],

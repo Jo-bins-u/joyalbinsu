@@ -1,6 +1,8 @@
 export interface Project {
   id: number;
   name: string;
+  /** Short name shown large behind the card in the parallax Projects section. */
+  shortName?: string;
   description: string;
   tags: string[];
   featuredTags?: string[];

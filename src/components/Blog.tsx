@@ -10,7 +10,7 @@ interface BlogProps {
 export default function Blog({ posts }: BlogProps) {
   return (
     <section id="blog">
-      <Reveal><SectionHeader icon={<BookOpen size={18} />} title="Blog" color="#34d399" /></Reveal>
+      <Reveal><SectionHeader icon={<BookOpen size={18} />} title="Blog" color="#2f6b4f" /></Reveal>
       <Reveal className="blog-list" stagger>
         {posts.map((post) => (
           <div

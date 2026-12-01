@@ -1,4 +1,3 @@
-import { ShieldHalf } from 'lucide-react';
 import { useActiveSection } from '../hooks/useActiveSection';
 
 const LINKS = [
@@ -14,17 +13,18 @@ interface NavProps {
   onOpenAdmin: () => void;
   showAdmin: boolean;
   scrollY: number;
+  /** Kept out of sight while the landing intro plays. */
+  hidden?: boolean;
 }
 
-export default function Nav({ onOpenAdmin, showAdmin, scrollY }: NavProps) {
+/** Magazine-style masthead: title on the left, sections in the middle, dateline on the right. */
+export default function Nav({ onOpenAdmin, showAdmin, scrollY, hidden = false }: NavProps) {
   const active = useActiveSection(['hero', ...LINKS.map((l) => l.id)]);
   const scrolled = scrollY > 40;
 
   return (
-    <nav className={scrolled ? 'scrolled' : ''}>
-      <a href="#hero" className="nav-logo">
-        <ShieldHalf size={18} /> JB
-      </a>
+    <nav className={[scrolled && 'scrolled', hidden && 'intro-hidden'].filter(Boolean).join(' ') || undefined}>
+      <a href="#hero" className="nav-logo">Joyal Binsu</a>
       <ul className="nav-links">
         {LINKS.map((link) => (
           <li key={link.id}>
@@ -34,11 +34,15 @@ export default function Nav({ onOpenAdmin, showAdmin, scrollY }: NavProps) {
           </li>
         ))}
       </ul>
-      {showAdmin && (
-        <button className="nav-admin" onClick={onOpenAdmin}>
-          Admin
-        </button>
-      )}
+      <span className="nav-meta">
+        {showAdmin ? (
+          <button className="nav-admin" onClick={onOpenAdmin}>
+            Admin
+          </button>
+        ) : (
+          <>Bangalore — {new Date().getFullYear()}</>
+        )}
+      </span>
     </nav>
   );
 }
