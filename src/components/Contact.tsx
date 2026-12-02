@@ -14,12 +14,19 @@ export default function Contact({ onNotify }: ContactProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState('');
+  const [trap, setTrap] = useState('');
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>(null);
 
   async function sendMessage() {
+    // Hidden "honeypot" field: people never see it, spam bots fill it in. Drop those silently.
+    if (trap) return;
     if (!name.trim() || !email.trim() || !msg.trim()) {
       onNotify('Please fill all fields.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      onNotify('Please enter a valid email.');
       return;
     }
     setSending(true);
@@ -28,7 +35,7 @@ export default function Contact({ onNotify }: ContactProps) {
       const res = await fetch(formspreeEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, message: msg }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), message: msg.trim() }),
       });
       if (res.ok) {
         setStatus({ text: "✓ Message sent! I'll get back to you soon.", ok: true });
@@ -90,9 +97,10 @@ export default function Contact({ onNotify }: ContactProps) {
           </div>
         </Reveal>
         <Reveal className="contact-form">
-          <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
-          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <textarea data-lenis-prevent placeholder="Message" rows={5} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          <input type="text" placeholder="Name" maxLength={100} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          <input type="email" placeholder="Email" maxLength={254} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <textarea data-lenis-prevent placeholder="Message" rows={5} maxLength={5000} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          <input className="hp-field" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
           <button className="btn-primary" onClick={sendMessage} disabled={sending}>
             {sending ? 'Sending...' : (<><Send size={13} /> Send Message</>)}
           </button>

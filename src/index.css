@@ -1242,3 +1242,6 @@ footer {
   .contact-marquee { margin-bottom: 2rem; }
   .contact-marquee-line { -webkit-text-stroke-width: 1px; transform: translateX(calc(6vw - var(--p, 1) * 120vw)); }
 }
+
+/* Contact-form honeypot: off-screen, invisible to people, filled in by spam bots. */
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
