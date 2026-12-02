@@ -86,7 +86,7 @@ export default function Contact({ onNotify }: ContactProps) {
         <Reveal className="contact-form">
           <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
           <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <textarea placeholder="Message" rows={5} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          <textarea data-lenis-prevent placeholder="Message" rows={5} value={msg} onChange={(e) => setMsg(e.target.value)} />
           <button className="btn-primary" onClick={sendMessage} disabled={sending}>
             {sending ? 'Sending...' : (<><Send size={13} /> Send Message</>)}
           </button>

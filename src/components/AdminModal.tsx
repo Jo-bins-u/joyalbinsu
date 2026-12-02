@@ -93,7 +93,7 @@ export default function AdminModal({
       className="modal-overlay open"
       onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
     >
-      <div className="modal">
+      <div className="modal" data-lenis-prevent>
         {!unlocked ? (
           <>
             <div className="modal-header">

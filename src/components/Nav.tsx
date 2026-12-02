@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type Ref } from 'react';
 import { useActiveSection } from '../hooks/useActiveSection';
 
 const LINKS = [
   { id: 'about', label: 'About' },
+  { id: 'internships', label: 'Internships' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'game', label: 'Game' },
@@ -16,13 +17,15 @@ interface NavProps {
   scrollY: number;
   /** Kept out of sight while the landing intro plays. */
   hidden?: boolean;
+  /** The masthead name; the cover name flies into it as you scroll (NameDock). */
+  logoRef?: Ref<HTMLAnchorElement>;
 }
 
 /**
  * Magazine-style masthead: title on the left, sections in the middle, dateline
  * on the right. On phones the links move into a full-screen "contents" menu.
  */
-export default function Nav({ onOpenAdmin, showAdmin, scrollY, hidden = false }: NavProps) {
+export default function Nav({ onOpenAdmin, showAdmin, scrollY, hidden = false, logoRef }: NavProps) {
   const active = useActiveSection(['hero', ...LINKS.map((l) => l.id)]);
   const scrolled = scrollY > 40;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -42,7 +45,9 @@ export default function Nav({ onOpenAdmin, showAdmin, scrollY, hidden = false }:
   return (
     <>
       <nav className={[scrolled && 'scrolled', hidden && 'intro-hidden'].filter(Boolean).join(' ') || undefined}>
-        <a href="#hero" className="nav-logo">Joyal Binsu</a>
+        <a href="#hero" className="nav-logo" ref={logoRef} aria-label="Joyal Binsu">
+          <span className="nl-w">Joyal</span> <span className="nl-w is-accent">Binsu</span>
+        </a>
         <ul className="nav-links">
           {LINKS.map((link) => (
             <li key={link.id}>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
-import { aboutDetails, contactEmail, githubUrl, githubUsername, linkedinUrl, skillGroups } from '../data';
+import { aboutDetails, achievements, contactEmail, githubUrl, githubUsername, linkedinUrl, skillGroups } from '../data';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface AboutProps {
@@ -30,11 +30,6 @@ const SYMBOLS: { node: ReactNode; top: string; start: number; speed: number; spi
   { node: '+', top: '40%', start: 2.6, speed: 1.15, spin: 270 },
 ];
 
-const EXPERIENCE = [
-  { org: 'Cezen Technologies', role: 'Cybersecurity AI Intern', note: 'Engineered an AI-powered chatbot for security operations.' },
-  { org: 'Soften Technologies', role: 'Intern', note: 'Built full-stack backend infrastructure.' },
-];
-
 /** Staggered fade-up for panel content, driven by the panel's focus `--in` (0 → 1). */
 const step = (k: number) => ({ '--k': k } as CSSProperties);
 
@@ -48,6 +43,9 @@ const STATEMENT: { text: string; accent?: boolean; breakAfter?: boolean }[] = [
   { text: 'stay' },
   { text: 'secure', accent: true },
 ];
+/** Academic years that have co-curricular roles, oldest first. */
+const ACHIEVEMENT_YEARS = Array.from(new Set(achievements.map((a) => a.year)));
+
 /** Scroll spent reading the intro line, as a fraction of the viewport height. */
 const READ_SCROLL = 0.9;
 /** Scroll spent moving from one panel to the next (including its pause), in viewport heights. */
@@ -221,22 +219,7 @@ export default function About({ status }: AboutProps) {
           </article>
 
           <article className="hpanel">
-            <span className="hp-label" style={step(0)}>03 — experience</span>
-            <div className="hp-timeline">
-              <span className="hp-timeline-line" />
-              {EXPERIENCE.map((e, i) => (
-                <div key={e.org} className="hp-job" style={step(i + 1)}>
-                  <span className="hp-job-dot" />
-                  <span className="hp-job-role">{e.role}</span>
-                  <span className="hp-job-org">{e.org}</span>
-                  <span className="hp-job-note">{e.note}</span>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <article className="hpanel">
-            <span className="hp-label" style={step(0)}>04 — education</span>
+            <span className="hp-label" style={step(0)}>03 — education</span>
             <p className="hp-lead" style={step(1)}>{university}</p>
             <div className="hp-facts" style={step(2)}>
               <div><span>Degree</span>{degree}</div>
@@ -245,8 +228,46 @@ export default function About({ status }: AboutProps) {
             </div>
           </article>
 
+          <article className="hpanel hpanel-wide">
+            <span className="hp-label" style={step(0)}>04 — achievements</span>
+            <div className="hp-achievements">
+              {ACHIEVEMENT_YEARS.map((year, k) => (
+                <div className="hp-year" key={year} style={step(k + 1)}>
+                  <span className="hp-year-label">{year}</span>
+                  <ul>
+                    {achievements
+                      .filter((a) => a.year === year)
+                      .map((a) => (
+                        <li key={a.role + a.org}>
+                          <span className="hp-ach-role">{a.role}</span>
+                          <span className="hp-ach-org">{a.org}</span>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className="hpanel">
+            <span className="hp-label" style={step(0)}>05 — off the clock</span>
+            <p className="hp-lead" style={step(1)}>
+              A <b>leader</b> at heart. I take on responsibility — and when I'm not building, I'm behind a{' '}
+              <b>camera</b>.
+            </p>
+            <p className="hp-body" style={step(2)}>
+              I shoot and edit videos and photos. Turns out a good edit and good code need the same skill: knowing
+              what to cut.
+            </p>
+            <div className="hp-traits" style={step(3)}>
+              {['Leadership', 'Ownership', 'Photography', 'Videography', 'Editing'].map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+          </article>
+
           <article className="hpanel hpanel-contact">
-            <span className="hp-label" style={step(0)}>05 — say hello</span>
+            <span className="hp-label" style={step(0)}>06 — say hello</span>
             <p className="hp-status" style={step(1)}>
               <span className="hp-status-dot" /> {status || 'Open to Opportunities'}
             </p>

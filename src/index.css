@@ -31,6 +31,8 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+/* When Lenis is running it does the smoothing; the CSS smooth scroll must not double it. */
+html.lenis { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -111,7 +113,24 @@ nav::after {
 }
 nav.scrolled { padding: 12px 5vw 9px; background: rgba(241, 235, 224, 0.92); backdrop-filter: blur(8px); }
 nav.intro-hidden { top: -90px; opacity: 0; pointer-events: none; }
-.nav-logo { font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+.nav-logo { font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--text); text-decoration: none; white-space: nowrap; }
+/* Same proportions as the cover name, so the flying name lands on it exactly (NameDock.tsx). */
+.nl-w { display: inline-block; line-height: 0.84; letter-spacing: -0.035em; }
+.nl-w.is-accent { font-style: italic; color: var(--accent); }
+
+/* The name in flight between the cover and the masthead */
+.name-flyer { position: fixed; inset: 0 auto auto 0; z-index: 101; pointer-events: none; visibility: hidden; }
+.name-flyer .fly-line {
+  position: fixed;
+  top: 0; left: 0;
+  display: inline-block;
+  margin: 0;
+  line-height: 0.84;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.name-flyer .fly-line.is-accent { font-style: italic; color: var(--accent); }
 .nav-links { display: flex; gap: 2rem; list-style: none; }
 .nav-links a {
   position: relative;
@@ -157,7 +176,8 @@ nav.intro-hidden { top: -90px; opacity: 0; pointer-events: none; }
 .dc-ring { display: block; border-radius: 50%; border: 1.4px solid currentColor; }
 .dc-glyph { display: block; font-family: var(--serif); }
 .dc-word { display: block; font-family: var(--serif); font-style: italic; white-space: nowrap; }
-.dc-rule { display: block; height: 1.4px; background: currentColor; }
+/* Plain line ornaments read as strikethroughs when they pass behind text, so they're not shown. */
+.dc-rule { display: none; }
 .dc-dots {
   display: block;
   border-radius: 50%;
@@ -170,6 +190,37 @@ nav.intro-hidden { top: -90px; opacity: 0; pointer-events: none; }
 
 /* Phone menu (Nav.tsx) — hidden on desktop */
 .nav-menu-btn, .mobile-menu { display: none; }
+
+/* ---------- Internships (Internships.tsx) ---------- */
+.intern-list { border-top: 1.5px solid var(--text); }
+.intern-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: baseline;
+  padding: 2.2rem 0 2.4rem;
+  transition: padding 0.4s var(--ease-soft);
+}
+.intern-row:hover { padding-left: 14px; }
+.intern-num { font-family: var(--serif); font-style: italic; font-size: 2.4rem; line-height: 1; color: var(--accent); }
+.intern-role { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--text); transition: color 0.3s; }
+.intern-row:hover .intern-role { color: var(--accent); }
+.intern-org { display: block; margin-top: 0.7rem; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.intern-note { font-family: var(--serif); font-size: 19px; line-height: 1.45; color: var(--text); }
+.intern-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+.intern-tags span { padding: 4px 10px; border: 1px solid var(--border2); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.intern-rule {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--text);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.1s var(--ease-soft) 0.2s;
+}
+.intern-list.in-view .intern-rule { transform: scaleX(1); }
+.intern-list.in-view .intern-row:nth-child(2) .intern-rule { transition-delay: 0.45s; }
 
 /* MAIN */
 main { position: relative; z-index: 1; }
@@ -329,10 +380,8 @@ section { padding: var(--space-7) 3rem; max-width: 1100px; margin: 0 auto; }
 .hero-fig { transform: translate3d(0, calc(var(--hs) * 0.22px), 0); }
 .hero-disc-wrap, .hero-disc { will-change: transform; }
 #hero .hero-disc { translate: 0 calc(var(--hs) * 0.3px); scale: calc(1 + var(--hs) * 0.00045); }
-/* Text layers: the name halves slide apart; the rest lifts away faster than the page. */
-#hero .hero-name .name-line:first-child { translate: calc(var(--hs) * -0.22px) calc(var(--hs) * 0.08px); }
-#hero .hero-name .name-line:last-child { translate: calc(var(--hs) * 0.18px) calc(var(--hs) * 0.04px); }
-#hero .hero-kicker { translate: 0 calc(var(--hs) * 0.12px); }
+/* Text layers lift away faster than the page (the name itself is flown by NameDock.tsx). */
+#hero .hero-kicker { translate: 0 calc(var(--hs) * -0.45px); }
 #hero .hero-cols { translate: 0 calc(var(--hs) * -0.1px); }
 #hero .hero-actions { translate: 0 calc(var(--hs) * -0.18px); }
 #hero .hero-index { translate: 0 calc(var(--hs) * -0.28px); }
@@ -487,11 +536,11 @@ h2.section-title { font-family: var(--serif); font-size: 1.9rem; font-weight: 40
 /* Panels */
 .hpanel { --in: 0; flex: 0 0 auto; width: clamp(320px, 40vw, 600px); }
 .hpanel-intro { width: min(76vw, 1100px); }
-.hp-label, .hp-statement, .hp-sub, .hp-lead, .hp-body, .hp-job, .hp-facts, .hp-status, .hp-links, .hp-cta {
+.hp-label, .hp-statement, .hp-sub, .hp-lead, .hp-body, .hp-facts, .hp-status, .hp-links, .hp-cta {
   --show: clamp(0, calc((var(--in) - 0.45) * 3 - var(--k, 0) * 0.15), 1);
   opacity: var(--show);
 }
-.hp-label, .hp-statement, .hp-sub, .hp-lead, .hp-body, .hp-job, .hp-facts, .hp-status, .hp-links {
+.hp-label, .hp-statement, .hp-sub, .hp-lead, .hp-body, .hp-facts, .hp-status, .hp-links {
   transform: translateY(calc((1 - var(--show)) * 30px));
 }
 .hp-label { display: block; margin-bottom: 1.5rem; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan); }
@@ -534,30 +583,24 @@ h2.section-title { font-family: var(--serif); font-size: 1.9rem; font-weight: 40
 .hp-lead b { font-weight: 400; font-style: italic; }
 .hp-body { margin-top: 1.25rem; max-width: 46ch; font-size: 13.5px; line-height: 1.9; color: var(--muted); }
 
-.hp-timeline { position: relative; display: grid; gap: 2.25rem; padding-left: 30px; }
-.hp-timeline-line {
-  position: absolute;
-  left: 5px; top: 8px; bottom: 8px;
-  width: 1px;
-  background: linear-gradient(var(--cyan), var(--violet));
-  transform-origin: top;
-  transform: scaleY(clamp(0, calc(var(--in) * 2.4 - 1.2), 1));
-}
-.hp-job { position: relative; display: grid; gap: 4px; }
-.hp-job-dot {
-  position: absolute;
-  left: -30px; top: 7px;
-  width: 11px; height: 11px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--cyan);
-  box-shadow: 0 0 10px rgba(217, 68, 43, 0.5);
-}
-.hp-job-role { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; color: var(--text); }
-.hp-job-org { font-size: 12px; letter-spacing: 0.04em; color: var(--violet); }
-.hp-job-note { font-size: 13px; line-height: 1.7; color: var(--muted); }
-
 .hp-facts { margin-top: 2rem; border-top: 1px solid var(--border); }
+
+/* Achievements panel: roles grouped by year */
+.hpanel.hpanel-wide { width: clamp(340px, 52vw, 760px); }
+.hp-achievements, .hp-year, .hp-traits {
+  --show: clamp(0, calc((var(--in) - 0.45) * 3 - var(--k, 0) * 0.15), 1);
+}
+.hp-year { display: grid; grid-template-columns: 96px 1fr; gap: 1.2rem; padding: 0.9rem 0; border-top: 1px solid var(--border2); opacity: var(--show); transform: translateY(calc((1 - var(--show)) * 24px)); }
+.hp-year:first-child { border-top: 1.5px solid var(--text); }
+.hp-year-label { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.1; color: var(--accent); }
+.hp-year ul { list-style: none; display: grid; gap: 0.7rem; }
+.hp-year li { display: grid; gap: 2px; }
+.hp-ach-role { font-family: var(--serif); font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.2; color: var(--text); }
+.hp-ach-org { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* Off-the-clock traits */
+.hp-traits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.6rem; opacity: var(--show); transform: translateY(calc((1 - var(--show)) * 24px)); }
+.hp-traits span { padding: 5px 12px; border: 1px solid var(--text); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
 .hp-facts div { display: flex; justify-content: space-between; gap: 2rem; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text); }
 .hp-facts span { color: var(--muted); letter-spacing: 0.04em; }
 
@@ -643,7 +686,33 @@ h2.section-title { font-family: var(--serif); font-size: 1.9rem; font-weight: 40
 .pp-back { z-index: 0; transform: translate3d(0, calc(var(--rel) * 190px), 0); }
 .pp-title-layer { z-index: 1; transform: translate3d(calc(var(--rel) * -70px), calc(var(--rel) * 90px), 0); }
 .pp-front { z-index: 3; transform: translate3d(0, calc(var(--rel) * -130px), 0); }
-.pp-card { position: relative; z-index: 2; width: min(600px, 100%); }
+/* Depth: each card swings in 3D as it passes — tilted back coming in, flat and lifted
+   at the centre, tilted away going out (--rel from Projects.tsx). */
+#projects { position: relative; overflow-x: clip; }
+.pp-depth {
+  position: relative;
+  z-index: 2;
+  width: min(600px, 100%);
+  transform:
+    perspective(1100px)
+    rotateX(calc(var(--rel) * 38deg))
+    rotateY(calc(var(--rel) * var(--side) * -18deg))
+    translateZ(calc((1 - var(--arel, 1)) * 70px))
+    scale(calc(0.86 + (1 - var(--arel, 1)) * 0.14));
+  opacity: calc(1 - var(--arel, 1) * 0.45);
+  filter: blur(calc(var(--arel, 1) * 2.4px));
+  will-change: transform, opacity, filter;
+}
+.pp-card { position: relative; width: 100%; }
+.pp-depth .project-card {
+  background: rgba(241, 235, 224, 0.94);
+  box-shadow: 0 calc((1 - var(--arel, 1)) * 40px) calc((1 - var(--arel, 1)) * 70px) -18px rgba(23, 20, 17, calc((1 - var(--arel, 1)) * 0.38));
+}
+
+/* Three.js sculpture stage: pinned (sticky) for the whole section, behind the cards */
+.pp-stage-track { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pp-stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.pp-canvas { display: block; width: 100%; height: 100%; }
 
 .pp-num {
   position: absolute;
@@ -901,7 +970,7 @@ footer {
 /* ---------- BACK TO TOP ---------- */
 .back-to-top {
   position: fixed;
-  bottom: 2rem; left: 2rem;
+  bottom: 2rem; right: 2rem;
   width: 46px; height: 46px;
   border-radius: 50%;
   background: var(--bg2);
@@ -958,6 +1027,16 @@ footer {
   .hs-track { gap: 12vw; padding: 0 9vw 0 7vw; }
   .hpanel { width: 82vw; }
   .hpanel-intro { width: 86vw; }
+  .hpanel.hpanel-wide { width: 86vw; }
+  .hs-word { -webkit-text-stroke-color: rgba(23, 20, 17, 0.12); }
+  .hp-year { grid-template-columns: 64px 1fr; gap: 0.8rem; padding: 0.6rem 0; }
+  .hp-year-label { font-size: 1.05rem; }
+  .hp-year ul { gap: 0.45rem; }
+  .hp-ach-role { font-size: 0.98rem; }
+  .hp-ach-org { font-size: 9.5px; letter-spacing: 0.08em; }
+  .intern-row { grid-template-columns: 1fr; gap: 0.8rem; padding: 1.6rem 0 1.8rem; }
+  .intern-row:hover { padding-left: 0; }
+  .intern-num { font-size: 1.8rem; }
   .hs-word { font-size: 34vw; }
   #about.hscroll.is-static .hs-track { padding: 4rem 1.5rem; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; }
@@ -1036,6 +1115,7 @@ footer {
   .pp-num, .pp-row.is-flip .pp-num { top: 0; right: 0; left: auto; transform: none; font-size: 6.5rem; }
   .pp-back { transform: translate3d(0, calc(var(--rel) * 70px), 0); }
   .pp-title-layer { transform: translate3d(calc(var(--rel) * -30px), calc(var(--rel) * 40px), 0); }
+  .pp-depth { transform: perspective(1000px) rotateX(calc(var(--rel) * 24deg)) translateZ(calc((1 - var(--arel, 1)) * 30px)) scale(calc(0.92 + (1 - var(--arel, 1)) * 0.08)); filter: none; opacity: calc(1 - var(--arel, 1) * 0.35); }
 
   /* ---- Lighter paper grain: no full-screen blending on phone GPUs ---- */
   .paper-grain { mix-blend-mode: normal; opacity: 0.16; }

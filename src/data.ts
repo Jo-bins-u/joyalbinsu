@@ -1,4 +1,4 @@
-import type { Project, SkillGroup, BlogPost } from './types';
+import type { Project, SkillGroup, BlogPost, Internship, Achievement } from './types';
 
 export const skillGroups: SkillGroup[] = [
   { label: 'Languages', skills: ['Python', 'C', 'Java', 'JavaScript', 'SQL'] },
@@ -50,6 +50,32 @@ export const initialBlogPosts: BlogPost[] = [
   { id: 1, title: 'How I built a RAG chatbot from scratch', category: 'AI/ML', date: 'Draft' },
   { id: 2, title: 'APK analysis: what makes an app malicious?', category: 'Cybersecurity', date: 'Draft' },
   { id: 3, title: 'My internship at Soften Technologies', category: 'Experience', date: 'Draft' },
+];
+
+export const internships: Internship[] = [
+  {
+    role: 'Cybersecurity AI Intern',
+    org: 'Cezen Technologies',
+    summary: 'Engineered an AI-powered chatbot for security operations.',
+    tags: ['AI chatbot', 'Security operations'],
+  },
+  {
+    role: 'Intern',
+    org: 'Soften Technologies',
+    summary: 'Built full-stack backend infrastructure.',
+    tags: ['Backend', 'Full-stack'],
+  },
+];
+
+/** Co-curricular roles, shown in the About scroll (grouped by year). */
+export const achievements: Achievement[] = [
+  { year: '2024–25', role: 'Engineering Department Head', org: 'ACC — Association of Christian Christites' },
+  { year: '2024–25', role: 'Media Volunteer', org: 'University Media, Kengeri' },
+  { year: '2025–26', role: 'Campus Coordinator', org: 'ACC — Association of Christian Christites' },
+  { year: '2025–26', role: 'Motions POC', org: 'University Media team, Kengeri' },
+  { year: '2025–26', role: 'Publicity Head', org: 'Anvesha — campus fest' },
+  { year: '2025–26', role: 'Publicity & Logistics Head', org: 'Magnovite — flagship campus fest (also on media)' },
+  { year: '2026–27', role: 'Publicity & Overall Support', org: 'Anvesha — campus fest' },
 ];
 
 export const aboutDetails = [

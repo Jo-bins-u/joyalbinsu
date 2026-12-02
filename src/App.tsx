@@ -3,6 +3,8 @@ import Nav from './components/Nav';
 import Hero, { type IntroStage } from './components/Hero';
 import Intro from './components/Intro';
 import ScrollDecor from './components/ScrollDecor';
+import Internships from './components/Internships';
+import NameDock from './components/NameDock';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -18,6 +20,7 @@ import { useToast } from './hooks/useToast';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { useScrollY } from './hooks/useScrollY';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { initialProjects, initialBlogPosts } from './data';
 import type { Project, BlogPost } from './types';
 
@@ -44,9 +47,11 @@ export default function App() {
   const progress = useScrollProgress();
   const scrollY = useScrollY();
   const reduceMotion = useReducedMotion();
+  useSmoothScroll();
   const p = reduceMotion ? 0 : 1;
   const [introStage, setIntroStage] = useState<IntroStage>(() => (shouldPlayIntro() ? 'intro' : 'done'));
   const heroNameRef = useRef<HTMLSpanElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
   const introActive = introStage !== 'done';
 
   // Start the intro at the top of the page and keep the page still while it plays.
@@ -78,12 +83,14 @@ export default function App() {
       <div className="paper-grain" aria-hidden="true" />
       <div className="scroll-progress" style={{ width: `${progress}%` }} />
 
-      <Nav onOpenAdmin={() => setAdminOpen(true)} showAdmin={SHOW_ADMIN} scrollY={scrollY} hidden={introStage === 'intro'} />
+      <Nav onOpenAdmin={() => setAdminOpen(true)} showAdmin={SHOW_ADMIN} scrollY={scrollY} hidden={introStage === 'intro'} logoRef={logoRef} />
+      <NameDock heroNameRef={heroNameRef} logoRef={logoRef} active={introStage === 'done'} />
 
       <main>
         <ScrollDecor />
         <Hero bio={bio} scroll={heroScroll} stage={introStage} nameRef={heroNameRef} />
         <About status={status} />
+        <Internships />
         <Skills />
         <Projects projects={projects} />
         <GitHubStats />

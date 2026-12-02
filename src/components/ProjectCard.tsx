@@ -7,11 +7,13 @@ import type { Project } from '../types';
 interface ProjectCardProps {
   project: Project;
   color: string;
+  /** Turn off the card's own scroll tilt (when a parent supplies its own depth motion). */
+  tilt?: boolean;
 }
 
-export default function ProjectCard({ project, color }: ProjectCardProps) {
+export default function ProjectCard({ project, color, tilt = true }: ProjectCardProps) {
   const reduceMotion = useReducedMotion();
-  const { ref, deg } = useScrollTilt<HTMLDivElement>({ maxDeg: 6, disabled: reduceMotion });
+  const { ref, deg } = useScrollTilt<HTMLDivElement>({ maxDeg: 6, disabled: reduceMotion || !tilt });
   const cssVars = { '--proj-color': color } as CSSProperties;
 
   return (
