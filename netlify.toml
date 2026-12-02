@@ -5,12 +5,9 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Single-page app — send unknown paths back to index.html so a hard refresh
-# on any deep link (or a bookmark to a section) doesn't 404.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all redirect: the site is one page and sections use #anchors, so a
+# wrong address now gets a real 404 page (public/404.html) instead of a copy
+# of the home page. Copies like that look like duplicate pages to Google.
 
 # Security headers for every page.
 # - CSP: only this site's own scripts run; the page may talk to the GitHub API
@@ -27,3 +24,13 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Search engines read these two often; let them be re-checked quickly.
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
