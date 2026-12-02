@@ -1,6 +1,8 @@
+import type { CSSProperties } from 'react';
 import { Activity } from 'lucide-react';
 import Reveal from './Reveal';
 import GitHubStatCard from './GitHubStatCard';
+import CountUp from './CountUp';
 import { useGitHubStats } from '../hooks/useGitHubStats';
 
 export default function GitHubStats() {
@@ -8,19 +10,27 @@ export default function GitHubStats() {
 
   return (
     <section id="github">
-      <Reveal>
-        <div className="github-header">
+      <div className="github-header" data-sfx data-sfx-start="0.95" data-sfx-end="0.45">
           <div className="github-tag"><Activity size={13} /> TELEMETRY</div>
           <h2 className="github-title">GitHub Activity</h2>
           <p className="github-subtitle">Real-time stats from my public development profile.</p>
-        </div>
-      </Reveal>
+      </div>
 
-      <Reveal className="github-stats-grid" stagger>
-        <div><GitHubStatCard value={repos ?? <span className="gh-loading" />} label="Repositories" /></div>
-        <div><GitHubStatCard value={commits ?? <span className="gh-loading" />} label="Contributions" /></div>
-        <div><GitHubStatCard value={languages ?? <span className="gh-loading" />} label="Languages" /></div>
-      </Reveal>
+      {/* A camera focus-pull: the cards start blurred and oversized and snap into focus with the scroll. */}
+      <div className="github-stats-grid" data-sfx data-sfx-start="0.98" data-sfx-end="0.4">
+        {[
+          { v: repos, label: 'Repositories' },
+          { v: commits, label: 'Contributions' },
+          { v: languages, label: 'Languages' },
+        ].map((stat, i) => (
+          <div className="gh-slot" key={stat.label} style={{ '--i': i } as CSSProperties}>
+            <GitHubStatCard
+              value={stat.v == null ? <span className="gh-loading" /> : <CountUp value={stat.v} />}
+              label={stat.label}
+            />
+          </div>
+        ))}
+      </div>
 
       <Reveal>
         <div className="github-activity-box">

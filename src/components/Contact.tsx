@@ -47,6 +47,12 @@ export default function Contact({ onNotify }: ContactProps) {
   return (
     <section id="contact">
       <Reveal><SectionHeader icon={<Mail size={18} />} title="Contact" color="#d9442b" /></Reveal>
+      {/* A huge outlined line that slides sideways as the section scrolls past. */}
+      <div className="contact-marquee" data-sfx data-sfx-start="1" data-sfx-end="-0.2" aria-hidden="true">
+        <div className="contact-marquee-line">
+          Say hello <em>—</em> Let's build something <em>—</em> Say hello <em>—</em>
+        </div>
+      </div>
       <div className="contact-grid">
         <Reveal>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '1.5rem', lineHeight: 1.8 }}>

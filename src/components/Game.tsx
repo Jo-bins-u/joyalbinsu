@@ -11,7 +11,9 @@ export default function Game() {
   return (
     <section id="game">
       <Reveal><SectionHeader icon={<Gamepad2 size={18} />} title="Mini Game" color="#23407a" /></Reveal>
-      <Reveal className="snake-wrapper" stagger>
+      {/* The board "powers on" with the scroll: an iris opens from its centre while the panel settles. */}
+      <div className="snake-fx" data-sfx data-sfx-start="0.95" data-sfx-end="0.35">
+      <div className="snake-wrapper">
         <div className="snake-sidebar">
           <p>Take a break. Guide the snake across the grid and collect food to grow. Don't hit the walls or yourself.</p>
           <div className="snake-stats">
@@ -49,7 +51,8 @@ export default function Game() {
             </div>
           )}
         </div>
-      </Reveal>
+      </div>
+      </div>
     </section>
   );
 }

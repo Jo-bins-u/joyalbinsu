@@ -20,6 +20,7 @@ import { useToast } from './hooks/useToast';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { useScrollY } from './hooks/useScrollY';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { useScrollFx } from './hooks/useScrollFx';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { initialProjects, initialBlogPosts } from './data';
 import type { Project, BlogPost } from './types';
@@ -48,6 +49,7 @@ export default function App() {
   const scrollY = useScrollY();
   const reduceMotion = useReducedMotion();
   useSmoothScroll();
+  useScrollFx([blogPosts.length]);
   const p = reduceMotion ? 0 : 1;
   const [introStage, setIntroStage] = useState<IntroStage>(() => (shouldPlayIntro() ? 'intro' : 'done'));
   const heroNameRef = useRef<HTMLSpanElement>(null);

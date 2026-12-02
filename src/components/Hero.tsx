@@ -1,3 +1,4 @@
+import StarGlyph from './StarGlyph';
 import type { CSSProperties, Ref } from 'react';
 import { Download } from 'lucide-react';
 import NameMark from './NameMark';
@@ -43,7 +44,7 @@ function CoverOrnament({ kind }: { kind: string }) {
         </svg>
       );
     case 'star':
-      return <span className="dc-glyph" style={{ fontSize: 46 }}>✳</span>;
+      return <StarGlyph size={34} />;
     case 'ring':
       return <span className="dc-ring" style={{ width: 64, height: 64 }} />;
     case 'reg':

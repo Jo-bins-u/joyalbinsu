@@ -15,22 +15,25 @@ export default function Skills() {
   return (
     <section id="skills">
       <Reveal><SectionHeader icon={<Code2 size={18} />} title="Stack" color="#23407a" /></Reveal>
-      <Reveal className="skills-grid" stagger>
-        {skillGroups.map((group) => {
+      {/* Cards are dealt onto the table with the scroll: each flips up from flat in turn, then its tags pop in. */}
+      <div className="skills-grid" data-sfx data-sfx-start="0.98" data-sfx-end="0.3">
+        {skillGroups.map((group, i) => {
           const style = GROUP_STYLE[group.label];
-          const cssVars = { '--group-color': style?.color } as CSSProperties;
+          const cssVars = { '--group-color': style?.color, '--i': i } as CSSProperties;
           return (
-          <div className="skill-group" key={group.label} style={cssVars}>
-            <div className="skill-group-label">{style?.icon}{group.label}</div>
-            <div className="skill-tags">
-              {group.skills.map((skill) => (
-                <span className="skill-tag" key={skill}>{skill}</span>
-              ))}
+          <div className="skill-slot" key={group.label} style={cssVars}>
+            <div className="skill-group">
+              <div className="skill-group-label">{style?.icon}{group.label}</div>
+              <div className="skill-tags">
+                {group.skills.map((skill, j) => (
+                  <span className="skill-tag" key={skill} style={{ '--j': j } as CSSProperties}>{skill}</span>
+                ))}
+              </div>
             </div>
           </div>
           );
         })}
-      </Reveal>
+      </div>
     </section>
   );
 }

@@ -11,11 +11,12 @@ export default function Blog({ posts }: BlogProps) {
   return (
     <section id="blog">
       <Reveal><SectionHeader icon={<BookOpen size={18} />} title="Blog" color="#2f6b4f" /></Reveal>
-      <Reveal className="blog-list" stagger>
-        {posts.map((post) => (
+      {/* Rows slide in from alternating sides with a skew that straightens out as they arrive. */}
+      <div className="blog-list">
+        {posts.map((post, i) => (
+          <div className={`blog-slot ${i % 2 ? 'from-left' : 'from-right'}`} key={post.id} data-sfx data-sfx-start="1" data-sfx-end="0.55">
           <div
             className="blog-item"
-            key={post.id}
             onClick={post.url ? () => window.open(post.url, '_blank', 'noopener,noreferrer') : undefined}
           >
             <div>
@@ -24,8 +25,9 @@ export default function Blog({ posts }: BlogProps) {
             </div>
             <span className="blog-arrow">→</span>
           </div>
+          </div>
         ))}
-      </Reveal>
+      </div>
     </section>
   );
 }

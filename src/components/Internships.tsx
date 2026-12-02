@@ -6,15 +6,16 @@ import { internships } from '../data';
 /**
  * Internships, laid out like a magazine's contents page: one ruled row per
  * internship with a big serif role, the company in small caps, and a short
- * note. Rows reveal in turn; the rule under each draws itself in.
+ * note. Each row is scrubbed by the scroll (useScrollFx): the number swings
+ * in, the role is wiped on left to right, and the rule draws with the scroll.
  */
 export default function Internships() {
   return (
     <section id="internships">
       <Reveal><SectionHeader icon={<Briefcase size={18} />} title="Internships" color="#d9442b" /></Reveal>
-      <Reveal className="intern-list" stagger>
+      <div className="intern-list">
         {internships.map((item, i) => (
-          <article className="intern-row" key={item.org}>
+          <article className="intern-row" key={item.org} data-sfx data-sfx-start="0.95" data-sfx-end="0.4">
             <span className="intern-num">{String(i + 1).padStart(2, '0')}</span>
             <div className="intern-head">
               <h3 className="intern-role">{item.role}</h3>
@@ -31,7 +32,7 @@ export default function Internships() {
             <span className="intern-rule" aria-hidden="true" />
           </article>
         ))}
-      </Reveal>
+      </div>
     </section>
   );
 }

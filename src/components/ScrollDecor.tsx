@@ -1,3 +1,4 @@
+import StarGlyph from './StarGlyph';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -25,7 +26,7 @@ interface Item {
   tone?: 'ink' | 'accent' | 'blue';
 }
 
-const WORDS = ['fig.', '&', '§', '¶', 'no.', 'ibid.', '→', 'cf.', 'p. 04', '✳'];
+const WORDS = ['fig.', '&', '§', '¶', 'no.', 'ibid.', '→', 'cf.', 'p. 04', '†'];
 const KINDS: Kind[] = ['ring', 'reg', 'star', 'wave', 'dots', 'word', 'disc', 'rule', 'plus', 'word', 'ring', 'star'];
 
 /** Deterministic pseudo-random so the layout is the same on every visit. */
@@ -84,7 +85,7 @@ function Ornament({ item }: { item: Item }): ReactNode {
         </svg>
       );
     case 'star':
-      return <span className="dc-glyph" style={{ fontSize: s * 1.3 }}>✳</span>;
+      return <StarGlyph size={Math.round(s * 0.95)} />;
     case 'word':
       return <span className="dc-word" style={{ fontSize: s * 0.9 }}>{item.word}</span>;
     case 'wave':
