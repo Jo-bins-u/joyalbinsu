@@ -34,7 +34,7 @@ export function useSmoothScroll() {
 
     // Pause while the page is locked (intro playing, phone menu open).
     const syncLock = () => {
-      const locked = document.body.classList.contains('intro-active') || document.body.classList.contains('menu-open');
+      const locked = document.body.classList.contains('intro-active') || document.body.classList.contains('menu-open') || document.body.classList.contains('reader-open');
       if (locked) lenis.stop();
       else lenis.start();
     };

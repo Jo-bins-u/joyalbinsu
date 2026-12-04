@@ -12,6 +12,8 @@ export interface Project {
 export interface Internship {
   role: string;
   org: string;
+  /** e.g. "Apr – May 2026" */
+  period?: string;
   summary: string;
   tags: string[];
 }
@@ -33,7 +35,15 @@ export interface BlogPost {
   title: string;
   category: string;
   date: string;
+  /** External link (Medium, LinkedIn…). Used when the post has no body here. */
   url?: string;
+  /** One-line teaser shown under the title. */
+  summary?: string;
+  /**
+   * The article itself, as plain text blocks (never HTML). A block starting
+   * with "## " is a subheading; one starting with "- " lines is a list.
+   */
+  body?: string[];
 }
 
 export interface Point {

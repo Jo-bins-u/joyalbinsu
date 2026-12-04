@@ -19,7 +19,7 @@ export default function Internships() {
             <span className="intern-num">{String(i + 1).padStart(2, '0')}</span>
             <div className="intern-head">
               <h3 className="intern-role">{item.role}</h3>
-              <span className="intern-org">{item.org}</span>
+              <span className="intern-org">{item.org}{item.period && <> · {item.period}</>}</span>
             </div>
             <div className="intern-body">
               <p className="intern-note">{item.summary}</p>

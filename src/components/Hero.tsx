@@ -1,3 +1,4 @@
+import { resumeUrl } from '../data';
 import StarGlyph from './StarGlyph';
 import type { CSSProperties, Ref } from 'react';
 import { Download } from 'lucide-react';
@@ -127,9 +128,9 @@ export default function Hero({ bio, scroll = 0, stage = 'done', nameRef }: HeroP
         </div>
         <div className="hero-actions hero-reveal" style={delay(1.1)}>
           <a href="#projects" className="btn-primary">View Projects</a>
-          <a href="/Joyal_Binsu_Resume.pdf" download className="btn-outline"><Download size={13} /> Resume</a>
+          <a href={resumeUrl} target="_blank" rel="noopener" className="btn-outline"><Download size={13} /> Resume</a>
           <span className="hero-stats">
-            <b>8+</b> projects built <i>·</i> <b>75%</b> academic score
+            <b>8+</b> projects built <i>·</i> <b>8.9</b> CGPA
           </span>
         </div>
       </div>

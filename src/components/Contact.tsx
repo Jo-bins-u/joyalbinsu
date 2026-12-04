@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Mail, Briefcase, GitBranch, Phone, Send } from 'lucide-react';
+import { Mail, Briefcase, GitBranch, Phone, Send, FileText } from 'lucide-react';
 import Reveal from './Reveal';
 import SectionHeader from './SectionHeader';
-import { contactEmail, contactPhone, contactPhoneHref, formspreeEndpoint, githubUrl, githubUsername, linkedinUrl } from '../data';
+import { contactEmail, contactPhone, contactPhoneHref, googleForm, githubUrl, githubUsername, linkedinUrl, resumeUrl } from '../data';
 
 interface ContactProps {
   onNotify: (msg: string) => void;
@@ -32,20 +32,19 @@ export default function Contact({ onNotify }: ContactProps) {
     setSending(true);
     setStatus(null);
     try {
-      const res = await fetch(formspreeEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), message: msg.trim() }),
+      // Google Forms accepts the post but doesn't let other sites read its reply
+      // ("no-cors"), so a resolved request is as much confirmation as we get.
+      // Replies land in the form's Responses tab.
+      const body = new URLSearchParams({
+        [googleForm.name]: name.trim(),
+        [googleForm.email]: email.trim(),
+        [googleForm.message]: msg.trim(),
       });
-      if (res.ok) {
-        setStatus({ text: "✓ Message sent! I'll get back to you soon.", ok: true });
-        setName(''); setEmail(''); setMsg('');
-      } else {
-        const data = await res.json();
-        throw new Error(data?.errors?.[0]?.message || 'Submission failed.');
-      }
-    } catch (err) {
-      setStatus({ text: '✗ ' + (err instanceof Error ? err.message : 'Submission failed.'), ok: false });
+      await fetch(googleForm.action, { method: 'POST', mode: 'no-cors', body });
+      setStatus({ text: "✓ Message sent! I'll get back to you soon.", ok: true });
+      setName(''); setEmail(''); setMsg('');
+    } catch {
+      setStatus({ text: '✗ Could not send — check your connection, or email me directly.', ok: false });
     } finally {
       setSending(false);
     }
@@ -92,6 +91,13 @@ export default function Contact({ onNotify }: ContactProps) {
               <span>
                 <span className="contact-link-label">Phone</span>
                 <span className="contact-link-value">{contactPhone}</span>
+              </span>
+            </a>
+            <a href={resumeUrl} target="_blank" rel="noopener" className="contact-link">
+              <span className="contact-link-icon"><FileText size={16} /></span>
+              <span>
+                <span className="contact-link-label">Resume</span>
+                <span className="contact-link-value">View PDF ↗</span>
               </span>
             </a>
           </div>

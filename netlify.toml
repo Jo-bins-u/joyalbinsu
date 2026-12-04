@@ -11,14 +11,14 @@
 
 # Security headers for every page.
 # - CSP: only this site's own scripts run; the page may talk to the GitHub API
-#   (stats) and Formspree (contact form) and load Google Fonts, nothing else.
+#   (stats) and the Google Form (contact form) and load Google Fonts, nothing else.
 #   'unsafe-inline' for styles is needed because React sets style="" attributes.
 # - frame-ancestors / X-Frame-Options: nobody can embed the site in a frame
 #   (stops clickjacking tricks on the contact form).
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-ancestors 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
