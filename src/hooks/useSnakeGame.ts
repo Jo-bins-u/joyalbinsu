@@ -144,10 +144,27 @@ export function useSnakeGame(canvasRef: React.RefObject<HTMLCanvasElement>) {
     draw();
   }, [draw]);
 
+  // Only steer the snake while the board is actually on screen.
+  const onScreenRef = useRef(false);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const io = new IntersectionObserver(([entry]) => { onScreenRef.current = entry.isIntersecting; }, { threshold: 0.5 });
+    io.observe(canvas);
+    return () => io.disconnect();
+  }, [canvasRef]);
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       const arrowKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'W', 'a', 'A', 's', 'S', 'd', 'D'];
       if (!arrowKeys.includes(e.key)) return;
+      // Leave the keys alone when someone is typing (contact form, admin
+      // fields…), using a shortcut, or the game isn't in view — otherwise
+      // W/A/S/D would be swallowed and the arrow keys couldn't scroll the page.
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!onScreenRef.current) return;
       e.preventDefault();
       if (!running) {
         start();
