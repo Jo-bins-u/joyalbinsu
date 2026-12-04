@@ -187,7 +187,31 @@ function emblemShapes(kind: number): THREE.Shape[] {
   }
 }
 
-function makeShape(index: number, color: THREE.Color): THREE.Group {
+/** Which 3D emblem stands for a project. */
+export type EmblemKind = 'eventops' | 'chat' | 'shield' | 'chip' | 'chart';
+
+/**
+ * A microchip with a terminal prompt ">_" cut through it — for the embedded
+ * Linux server: the chip body, four pins on every side, and the prompt.
+ */
+function chipShape(): THREE.Shape {
+  const body = roundedRect(new THREE.Shape(), 0, 0, 1.8, 1.8, 0.24) as THREE.Shape;
+  // ">" chevron, drawn as a thick outline.
+  const chevron = new THREE.Path();
+  chevron.moveTo(-0.62, 0.42);
+  chevron.lineTo(-0.06, 0.06);
+  chevron.lineTo(-0.62, -0.3);
+  chevron.lineTo(-0.62, -0.08);
+  chevron.lineTo(-0.34, 0.06);
+  chevron.lineTo(-0.62, 0.2);
+  chevron.closePath();
+  body.holes.push(chevron);
+  // "_" cursor.
+  body.holes.push(rectHole(0.34, -0.3, 0.56, 0.15, 0.03));
+  return body;
+}
+
+function makeShape(kind: EmblemKind, color: THREE.Color): THREE.Group {
   const group = new THREE.Group();
   const material = new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.02, flatShading: true });
   const edgeMaterial = new THREE.LineBasicMaterial({ color: PAPER_INK, transparent: true, opacity: 0.5 });
@@ -202,18 +226,38 @@ function makeShape(index: number, color: THREE.Color): THREE.Group {
     group.add(lines);
   };
 
-  const kind = index % 4;
-  if (kind === 0) {
+  if (kind === 'eventops') {
     // The real EventOps logo, in its own colours.
     group.add(eventOpsLogo());
     group.scale.setScalar(1.1);
-  } else if (kind === 3) {
+  } else if (kind === 'chip') {
+    const geometry = new THREE.ExtrudeGeometry(chipShape(), EXTRUDE);
+    geometry.center();
+    add(geometry);
+    // Pins: four per side, sticking out of the body's edges.
+    const pinMaterial = new THREE.MeshStandardMaterial({ color: '#b9b0a3', roughness: 0.35, metalness: 0.6, flatShading: true });
+    const reach = 0.9 + 0.17; // body half-size + half the pin's length
+    [-0.6, -0.2, 0.2, 0.6].forEach((t) => {
+      [
+        [t, reach, 0.16, 0.34],
+        [t, -reach, 0.16, 0.34],
+        [reach, t, 0.34, 0.16],
+        [-reach, t, 0.34, 0.16],
+      ].forEach(([x, y, w, h]) => {
+        const pin = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.14), pinMaterial);
+        pin.position.set(x, y, 0);
+        pin.castShadow = true;
+        group.add(pin);
+      });
+    });
+    group.scale.setScalar(0.92);
+  } else if (kind === 'chart') {
     // Bar chart on a base.
     const heights = [0.9, 1.5, 2.1];
     heights.forEach((h, i) => add(new THREE.BoxGeometry(0.5, h, 0.5), new THREE.Vector3((i - 1) * 0.62, h / 2 - 0.95, 0)));
     add(new THREE.BoxGeometry(2.1, 0.16, 0.8), new THREE.Vector3(0, -1.03, 0));
   } else {
-    emblemShapes(kind).forEach((shape) => {
+    emblemShapes(kind === 'chat' ? 1 : 2).forEach((shape) => {
       const geometry = new THREE.ExtrudeGeometry(shape, EXTRUDE);
       geometry.center();
       add(geometry);
@@ -222,7 +266,7 @@ function makeShape(index: number, color: THREE.Color): THREE.Group {
   return group;
 }
 
-export function createSculpture(canvas: HTMLCanvasElement, colors: string[], count: number): Sculpture {
+export function createSculpture(canvas: HTMLCanvasElement, emblems: { kind: EmblemKind; color: string }[]): Sculpture {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
@@ -253,8 +297,8 @@ export function createSculpture(canvas: HTMLCanvasElement, colors: string[], cou
   // The rig moves across the screen; the sculptures turn inside it.
   const rig = new THREE.Group();
   scene.add(rig);
-  const shapes = Array.from({ length: Math.max(1, count) }, (_, i) => {
-    const s = makeShape(i, new THREE.Color(colors[i % colors.length]));
+  const shapes = emblems.map(({ kind, color }) => {
+    const s = makeShape(kind, new THREE.Color(color));
     const holder = new THREE.Group();
     holder.add(s);
     rig.add(holder);
@@ -304,7 +348,7 @@ export function createSculpture(canvas: HTMLCanvasElement, colors: string[], cou
         // Mostly facing you so the emblem reads; sways gently, leans into fast scrolling,
         // and spins away as the next project takes over.
         // The EventOps logo has thin strokes, so it faces you more squarely to stay legible.
-        const isLogo = i % 4 === 0;
+        const isLogo = emblems[i]?.kind === 'eventops';
         const spun = spinAngle(i, time);
         holder.position.y = spun.hop;
         holder.rotation.y = (isLogo ? -0.08 : -0.35) + Math.sin(time * 0.7 + i) * (isLogo ? 0.16 : 0.28) + lean + (f - i) * 2.4 + spun.angle;

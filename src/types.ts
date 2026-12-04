@@ -7,6 +7,8 @@ export interface Project {
   tags: string[];
   featuredTags?: string[];
   liveUrl?: string;
+  /** The 3D emblem shown beside the card in the Projects section. */
+  emblem?: 'eventops' | 'chat' | 'shield' | 'chip' | 'chart';
 }
 
 export interface Internship {

@@ -12,6 +12,15 @@ interface ProjectsProps {
 }
 
 const CARD_COLORS = ['#d9442b', '#23407a', '#b7791f', '#2f6b4f'];
+/** Each emblem keeps its own colour, so adding a project never repaints the others. */
+const EMBLEM_COLORS: Record<NonNullable<Project['emblem']>, string> = {
+  eventops: '#d9442b',
+  chat: '#23407a',
+  shield: '#b7791f',
+  chart: '#2f6b4f',
+  chip: '#2b2724',
+};
+const colorFor = (p: Project, i: number) => (p.emblem ? EMBLEM_COLORS[p.emblem] : CARD_COLORS[i % CARD_COLORS.length]);
 
 /** Short label for the big background text; falls back to the first part of the name. */
 function shortNameOf(project: Project) {
@@ -129,7 +138,14 @@ export default function Projects({ projects }: ProjectsProps) {
     import('../three/projectSculpture')
       .then(({ createSculpture }) => {
         if (!alive) return;
-        sculpture = createSculpture(canvas, CARD_COLORS, projects.length);
+        const fallback = ['chat', 'shield', 'chart', 'chip'] as const;
+        sculpture = createSculpture(
+          canvas,
+          projects.map((p, i) => ({
+            kind: p.emblem ?? fallback[i % fallback.length],
+            color: colorFor(p, i),
+          })),
+        );
         measure();
         start();
       })
@@ -200,7 +216,7 @@ export default function Projects({ projects }: ProjectsProps) {
 
       <div className="pp-list" ref={listRef}>
         {projects.map((project, i) => {
-          const color = CARD_COLORS[i % CARD_COLORS.length];
+          const color = colorFor(project, i);
           return (
             <div
               key={project.id}

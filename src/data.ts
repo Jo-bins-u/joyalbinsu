@@ -12,6 +12,7 @@ export const initialProjects: Project[] = [
     id: 1,
     name: 'Internal Co-ordination Platform - EventOps',
     shortName: 'EventOps',
+    emblem: 'eventops',
     description:
       'Full-stack event coordination platform with role-based access control across 5 permission levels and real-time collaboration via WebSockets. Integrated a Groq-powered AI assistant (LLaMA 3.3-70B) for natural language task creation, Kanban board management, and cross-channel messaging.',
     tags: ['React 18', 'Node.js', 'MongoDB', 'WebSockets', 'LLaMA 3.3'],
@@ -22,6 +23,7 @@ export const initialProjects: Project[] = [
     id: 2,
     name: 'AI Knowledge Chatbot',
     shortName: 'RAG Chatbot',
+    emblem: 'chat',
     description:
       'A Retrieval-Augmented Generation (RAG) chatbot answering domain-specific queries from institutional website content and documents. Built the full pipeline — web scraping, text chunking, embedding generation and vector search — in Python.',
     tags: ['RAG', 'Python', 'FastAPI', 'Vector Search', 'NLP'],
@@ -31,6 +33,7 @@ export const initialProjects: Project[] = [
     id: 3,
     name: 'APKShield — Fake APK Detector',
     shortName: 'APKShield',
+    emblem: 'shield',
     description:
       'Detects malicious Android APKs from their permissions, metadata and behaviour, combining MobSF scanning with rule-based and ML-assisted checks — about 85% accuracy across 50+ samples. Runs as a hardened Linux service (systemd sandboxing, least privilege, UFW, fail2ban) with SHA-256 file-integrity monitoring.',
     tags: ['Python', 'Flask', 'MobSF', 'Linux', 'Bash', 'ML'],
@@ -40,6 +43,7 @@ export const initialProjects: Project[] = [
     id: 4,
     name: 'Embedded Linux HTTP Server',
     shortName: 'HTTP Server',
+    emblem: 'chip',
     description:
       'A multi-threaded HTTP server written in C on raw POSIX sockets, serving static files plus /api/status and /api/config endpoints with mutex-protected shared state. Cross-compiled as a Buildroot package into a custom embedded root filesystem and tested end to end in QEMU.',
     tags: ['C', 'POSIX Sockets', 'pthreads', 'Buildroot', 'QEMU'],
@@ -48,6 +52,7 @@ export const initialProjects: Project[] = [
   {
     id: 5,
     name: 'Daily Coding Challenge Dashboard',
+    emblem: 'chart',
     shortName: 'Dashboard',
     description:
       'Role-based system for Students, Teachers, and Admins using Google Sheets as a backend. Web dashboard to analyze daily coding challenge statistics — tracking attempts and scores across 50+ test entries with HTML, JS, and Google Sheets integration.',

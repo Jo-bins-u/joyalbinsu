@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Lenis from 'lenis';
 import { BookOpen } from 'lucide-react';
 import Reveal from './Reveal';
 import SectionHeader from './SectionHeader';
@@ -76,6 +77,35 @@ export default function Blog({ posts }: BlogProps) {
 /** Full-screen article view in the magazine style. Esc or the close button shuts it. */
 function Reader({ post, onClose }: { post: BlogPost; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+
+  // The article scrolls with its own Lenis instance, weighted like the page.
+  // The page's Lenis is stopped while the reader is open (body.reader-open), and
+  // data-lenis-prevent keeps it from touching wheel events inside the reader.
+  useEffect(() => {
+    const wrapper = scrollRef.current;
+    const content = wrapper?.firstElementChild as HTMLElement | null;
+    if (!wrapper || !content) return;
+    const lenis = new Lenis({ wrapper, content, lerp: 0.085, autoRaf: false, syncTouch: false });
+    // Reading progress: one transform write per frame, nothing measured here.
+    let last = -1;
+    lenis.on('scroll', ({ progress }: Lenis) => {
+      const p = Math.round((Number.isFinite(progress) ? progress : 0) * 1000) / 1000;
+      if (p !== last && barRef.current) {
+        last = p;
+        barRef.current.style.transform = `scaleX(${p})`;
+      }
+    });
+    let raf = requestAnimationFrame(function frame(time) {
+      lenis.raf(time); // milliseconds
+      raf = requestAnimationFrame(frame);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -103,7 +133,8 @@ function Reader({ post, onClose }: { post: BlogPost; onClose: () => void }) {
 
   return (
     <div className="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="reader-scroll" data-lenis-prevent>
+      <span className="reader-progress" aria-hidden="true"><span ref={barRef} /></span>
+      <div className="reader-scroll" ref={scrollRef} data-lenis-prevent>
         <article className="reader-page">
           <div className="reader-bar">
             <span>The Portfolio Issue · Blog</span>
