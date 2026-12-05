@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
-import { aboutDetails, achievements, contactEmail, githubUrl, githubUsername, linkedinUrl, skillGroups } from '../data';
+import { aboutDetails, achievements, availability, certifications, contactEmail, githubUrl, githubUsername, linkedinUrl, skillGroups } from '../data';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface AboutProps {
@@ -161,6 +161,7 @@ export default function About({ status }: AboutProps) {
   const university = aboutDetails.find((d) => d.label === 'University')?.value;
   const degree = aboutDetails.find((d) => d.label === 'Degree')?.value;
   const batch = aboutDetails.find((d) => d.label === 'Batch')?.value;
+  const cgpa = aboutDetails.find((d) => d.label === 'CGPA')?.value;
 
   return (
     <section id="about" ref={sectionRef} className={`hscroll${reduceMotion ? ' is-static' : ''}`} aria-label="About">
@@ -225,6 +226,10 @@ export default function About({ status }: AboutProps) {
               <div><span>Degree</span>{degree}</div>
               <div><span>Honours</span>Cyber Security</div>
               <div><span>Batch</span>{batch}</div>
+              {cgpa && <div><span>CGPA</span>{cgpa}</div>}
+              {certifications.map((c) => (
+                <div key={c.name}><span>Certified</span>{c.name}</div>
+              ))}
             </div>
           </article>
 
@@ -269,7 +274,7 @@ export default function About({ status }: AboutProps) {
           <article className="hpanel hpanel-contact">
             <span className="hp-label" style={step(0)}>06 — say hello</span>
             <p className="hp-status" style={step(1)}>
-              <span className="hp-status-dot" /> {status || 'Open to Opportunities'}
+              <span className="hp-status-dot" /> {status || availability || 'Open to opportunities'}
             </p>
             <ul className="hp-links" style={step(2)}>
               <li><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>

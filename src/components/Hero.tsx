@@ -1,4 +1,4 @@
-import { resumeUrl } from '../data';
+import { availability, resumeUrl } from '../data';
 import StarGlyph from './StarGlyph';
 import type { CSSProperties, Ref } from 'react';
 import { Download } from 'lucide-react';
@@ -133,6 +133,12 @@ export default function Hero({ bio, scroll = 0, stage = 'done', nameRef }: HeroP
             <b>8+</b> projects built <i>·</i> <b>8.9</b> CGPA
           </span>
         </div>
+        {availability && (
+          <p className="hero-avail hero-reveal" style={delay(1.2)}>
+            <span className="hero-avail-dot" aria-hidden="true" />
+            {availability}
+          </p>
+        )}
       </div>
 
       <div className="hero-index hero-reveal" style={delay(1.3)} role="navigation" aria-label="Sections">

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, GitBranch } from 'lucide-react';
 import { useScrollTilt } from '../hooks/useScrollTilt';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import type { Project } from '../types';
@@ -38,16 +38,18 @@ export default function ProjectCard({ project, color, tilt = true }: ProjectCard
             </span>
           ))}
         </div>
-        {project.liveUrl && (
+        {(project.liveUrl || project.codeUrl) && (
           <div className="project-links">
-            <a
-              href={project.liveUrl}
-              className="btn-outline project-link-btn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live Demo <ExternalLink size={12} />
-            </a>
+            {project.liveUrl && (
+              <a href={project.liveUrl} className="btn-outline project-link-btn" target="_blank" rel="noopener noreferrer">
+                Live Demo <ExternalLink size={12} />
+              </a>
+            )}
+            {project.codeUrl && (
+              <a href={project.codeUrl} className="btn-outline project-link-btn" target="_blank" rel="noopener noreferrer">
+                <GitBranch size={12} /> Code
+              </a>
+            )}
           </div>
         )}
       </div>

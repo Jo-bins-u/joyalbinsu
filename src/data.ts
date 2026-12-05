@@ -1,4 +1,4 @@
-import type { Project, SkillGroup, BlogPost, Internship, Achievement } from './types';
+import type { Project, SkillGroup, BlogPost, Internship, Achievement, Photo } from './types';
 
 export const skillGroups: SkillGroup[] = [
   { label: 'Languages', skills: ['Python', 'C', 'JavaScript', 'SQL', 'Bash'] },
@@ -18,6 +18,7 @@ export const initialProjects: Project[] = [
     tags: ['React 18', 'Node.js', 'MongoDB', 'WebSockets', 'LLaMA 3.3'],
     featuredTags: ['React 18', 'LLaMA 3.3'],
     liveUrl: 'https://eventops-platform.onrender.com/',
+    codeUrl: 'https://github.com/Jo-bins-u/EventOps',
   },
   {
     id: 2,
@@ -34,6 +35,7 @@ export const initialProjects: Project[] = [
     name: 'APKShield — Fake APK Detector',
     shortName: 'APKShield',
     emblem: 'shield',
+    codeUrl: 'https://github.com/Jo-bins-u/APKShield',
     description:
       'Detects malicious Android APKs from their permissions, metadata and behaviour, combining MobSF scanning with rule-based and ML-assisted checks — about 85% accuracy across 50+ samples. Runs as a hardened Linux service (systemd sandboxing, least privilege, UFW, fail2ban) with SHA-256 file-integrity monitoring.',
     tags: ['Python', 'Flask', 'MobSF', 'Linux', 'Bash', 'ML'],
@@ -53,6 +55,7 @@ export const initialProjects: Project[] = [
     id: 5,
     name: 'Daily Coding Challenge Dashboard',
     emblem: 'chart',
+    codeUrl: 'https://github.com/Jo-bins-u/DailyCodingChallenge',
     shortName: 'Dashboard',
     description:
       'Role-based system for Students, Teachers, and Admins using Google Sheets as a backend. Web dashboard to analyze daily coding challenge statistics — tracking attempts and scores across 50+ test entries with HTML, JS, and Google Sheets integration.',
@@ -181,6 +184,32 @@ export const linkedinUrl = 'https://www.linkedin.com/in/joyal-binsu';
 export const githubUrl = 'https://github.com/Jo-bins-u';
 export const githubUsername = 'Jo-bins-u';
 export const resumeUrl = '/Joyal_Binsu_Resume.pdf';
+
+/** Shown on the cover with a live dot. Leave empty ('') to hide it. */
+export const availability = 'Open to AI/ML engineering roles & internships — 2027';
+
+export const certifications = [
+  { name: 'Machine Learning with Python', when: '2025' },
+  { name: 'Networking Service — Infosys', when: '2025' },
+];
+
+/**
+ * Photography & video. The section stays hidden until this list has photos.
+ * Put the files in public/photos/ (WebP, about 1600px on the long side, works
+ * best), then add one line per photo with its real width and height.
+ */
+export const photos: Photo[] = [
+  // { src: '/photos/anvesha-stage.webp', width: 1600, height: 1067, alt: 'Stage lights at Anvesha 2026', caption: 'Anvesha 2026' },
+];
+/** Optional link to a showreel or your photo account (YouTube, Instagram, Drive…). Leave '' to hide. */
+export const reelUrl = '';
+
+/**
+ * Visitor stats with GoatCounter (free, no cookies). Sign up at goatcounter.com,
+ * pick a code (e.g. "joyalbinsu" → joyalbinsu.goatcounter.com) and put it here.
+ * Leave '' to turn stats off.
+ */
+export const goatcounterCode = 'joyalbinsu';
 
 /**
  * The contact form posts into this Google Form; replies show up in the form's

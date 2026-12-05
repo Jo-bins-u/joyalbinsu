@@ -7,6 +7,8 @@ export interface Project {
   tags: string[];
   featuredTags?: string[];
   liveUrl?: string;
+  /** Source code (GitHub). */
+  codeUrl?: string;
   /** The 3D emblem shown beside the card in the Projects section. */
   emblem?: 'eventops' | 'chat' | 'shield' | 'chip' | 'chart';
 }
@@ -46,6 +48,18 @@ export interface BlogPost {
    * with "## " is a subheading; one starting with "- " lines is a list.
    */
   body?: string[];
+}
+
+export interface Photo {
+  /** Path under /public, e.g. "/photos/sunset.webp". */
+  src: string;
+  /** Pixel size of the file — lets the page reserve space so nothing jumps while it loads. */
+  width: number;
+  height: number;
+  /** Describes the picture for screen readers and Google. */
+  alt: string;
+  /** Short caption shown on the photo, e.g. "Anvesha 2026 — backstage". */
+  caption?: string;
 }
 
 export interface Point {

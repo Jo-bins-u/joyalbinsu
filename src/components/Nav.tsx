@@ -1,3 +1,4 @@
+import { photos } from '../data';
 import { useEffect, useState, type Ref } from 'react';
 import { useActiveSection } from '../hooks/useActiveSection';
 
@@ -8,12 +9,11 @@ const LINKS = [
   { id: 'projects', label: 'Projects' },
   { id: 'game', label: 'Game' },
   { id: 'blog', label: 'Blog' },
+  ...(photos.length ? [{ id: 'photos', label: 'Photos' }] : []),
   { id: 'contact', label: 'Contact' },
 ];
 
 interface NavProps {
-  onOpenAdmin: () => void;
-  showAdmin: boolean;
   scrollY: number;
   /** Kept out of sight while the landing intro plays. */
   hidden?: boolean;
@@ -25,7 +25,7 @@ interface NavProps {
  * Magazine-style masthead: title on the left, sections in the middle, dateline
  * on the right. On phones the links move into a full-screen "contents" menu.
  */
-export default function Nav({ onOpenAdmin, showAdmin, scrollY, hidden = false, logoRef }: NavProps) {
+export default function Nav({ scrollY, hidden = false, logoRef }: NavProps) {
   const active = useActiveSection(['hero', ...LINKS.map((l) => l.id)]);
   const scrolled = scrollY > 40;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,13 +58,7 @@ export default function Nav({ onOpenAdmin, showAdmin, scrollY, hidden = false, l
           ))}
         </ul>
         <span className="nav-meta">
-          {showAdmin ? (
-            <button className="nav-admin" onClick={onOpenAdmin}>
-              Admin
-            </button>
-          ) : (
-            <>Bangalore — {new Date().getFullYear()}</>
-          )}
+          Bangalore — {new Date().getFullYear()}
         </span>
         <button
           className="nav-menu-btn"
